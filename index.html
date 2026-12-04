@@ -708,9 +708,148 @@
     color: var(--text-muted);
     font-size: 12.5px;
   }
+
+  /* Vinheta / Splash Screen de Abertura */
+  .splash-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 65%, #070b14 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    color: #ffffff;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+
+  .splash-screen.oculta {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .splash-logo-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    animation: splashPulseIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .splash-emblema {
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), 0 0 36px rgba(59, 130, 246, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 6px;
+  }
+
+  .splash-emblema img,
+  .splash-emblema svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    display: block;
+  }
+
+  .splash-titulo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #ffffff 0%, #93c5fd 50%, #facc15 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .splash-subtitulo {
+    font-size: 13px;
+    color: #cbd5e1;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+
+  .splash-barra-box {
+    width: 220px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 22px;
+  }
+
+  .splash-barra-progresso {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #3b82f6, #facc15);
+    animation: splashCarregar 2.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .splash-status {
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: #94a3b8;
+    letter-spacing: 0.03em;
+  }
+
+  @keyframes splashPulseIn {
+    0% {
+      opacity: 0;
+      transform: translateY(16px) scale(0.92);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes splashCarregar {
+    0% { width: 0%; }
+    45% { width: 62%; }
+    85% { width: 90%; }
+    100% { width: 100%; }
+  }
 </style>
 </head>
 <body>
+
+<!-- Vinheta de Carregamento do Sistema -->
+<div class="splash-screen" id="splashScreen" aria-label="Carregando sistema">
+  <div class="splash-logo-wrap">
+    <div class="splash-emblema">
+      <img src="logo-forca-sul.jpg" alt="Logo Força Sul Consórcio" onerror="this.style.display='none'; document.getElementById('logoForcaSulFallback').style.display='block';">
+      <svg id="logoForcaSulFallback" style="display:none;" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="120" cy="120" r="115" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+        <!-- Seta Verde (fundo) -->
+        <polygon points="118,36 168,72 118,108 118,93 147,72 118,51" fill="#22a559"/>
+        <!-- Seta Laranja (meio) -->
+        <polygon points="103,36 153,72 103,108 103,93 132,72 103,51" fill="#f58233"/>
+        <!-- Triângulo Azul Claro (frente) -->
+        <polygon points="88,36 138,72 88,108" fill="#3da5d9"/>
+        <!-- Texto FORÇA SUL -->
+        <text x="120" y="138" text-anchor="middle" fill="#0d5cab" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="25" letter-spacing="0.5">FORÇA SUL</text>
+        <!-- Texto Consórcio -->
+        <text x="52" y="160" text-anchor="start" fill="#0d5cab" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="16">Consórcio</text>
+      </svg>
+    </div>
+    <div class="splash-titulo">Força Sul Consórcio</div>
+    <div class="splash-subtitulo">Sistema de Registro de Atividades — RDO Elétrica</div>
+  </div>
+  <div class="splash-barra-box">
+    <div class="splash-barra-progresso"></div>
+  </div>
+  <div class="splash-status" id="splashStatus">Inicializando sistema e equipe...</div>
+</div>
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -1239,6 +1378,25 @@ function iniciar() {
   renderizarListaNomes();
   atualizarExibicaoSelecionados();
   sincronizarEquipeDaNuvem();
+  iniciarVinhetaAbertura();
+}
+
+function iniciarVinhetaAbertura() {
+  const splash = document.getElementById("splashScreen");
+  const statusEl = document.getElementById("splashStatus");
+  if (!splash) return;
+
+  setTimeout(() => {
+    if (statusEl) statusEl.textContent = "Carregando módulos operacionais...";
+  }, 850);
+
+  setTimeout(() => {
+    if (statusEl) statusEl.textContent = "Pronto!";
+  }, 1650);
+
+  setTimeout(() => {
+    splash.classList.add("oculta");
+  }, 2200);
 }
 
 function abrirSenha() {
