@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de Atividades — RDO Elétrica</title>
+<style>
+  :root {
+    --bg: #eef2f7;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --primary: #0f172a;
+    --accent: #1d4ed8;
+    --accent-hover: #1e40af;
+    --accent-soft: #eff6ff;
+    --success: #15803d;
+    --success-soft: #f0fdf4;
+    --warning: #b45309;
+    --danger: #b91c1c;
+    --danger-soft: #fef2f2;
+    --purple: #6d28d9;
+    --wpp: #16a34a;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #dbe3ee;
+    --radius: 14px;
+    --shadow: 0 6px 22px -4px rgba(15, 23, 42, 0.08);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 96px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top App Bar */
+  .topbar {
+    background: linear-gradient(135deg, #0b132b 0%, #172554 52%, #1d4ed8 100%);
+    color: #ffffff;
+    padding: 20px 18px 30px;
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18);
+    margin-bottom: -14px;
+  }
+
+  .topbar-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-text h1 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+
+  .brand-text p {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+
+  .btn-admin-top {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    width: auto;
+    margin: 0;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s;
+  }
+
+  .btn-admin-top:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  /* Container */
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 14px;
+  }
+
+  .banner-info {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    color: var(--text);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    line-height: 1.45;
+  }
+
+  /* Cards */
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .step-badge {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .area-badge {
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+
+  .section-header h2 {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  /* Form Elements */
+  .field {
+    margin-bottom: 15px;
+  }
+
+  .field:last-child {
+    margin-bottom: 0;
+  }
+
+  .field label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .req {
+    color: var(--danger);
+  }
+
+  input[type="text"],
+  input[type="date"],
+  input[type="password"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 14.5px;
+    color: var(--text);
+    background: var(--surface-alt);
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+  }
+
+  textarea {
+    min-height: 92px;
+    resize: vertical;
+    line-height: 1.45;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 480px) {
+    .grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Multi-select Equipe */
+  .toolbar-equipe {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .busca-equipe {
+    margin-bottom: 10px;
+  }
+
+  .lista-selecao-multipla {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    max-height: 220px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+  }
+
+  .item-opcao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.15s;
+  }
+
+  .item-opcao:last-child {
+    border-bottom: none;
+  }
+
+  .item-opcao:hover {
+    background: var(--surface-alt);
+  }
+
+  .item-opcao.selecionado {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .item-opcao input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--accent);
+  }
+
+  .selecionados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+    min-height: 36px;
+  }
+
+  .selecionado-item {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #bfdbfe;
+    padding: 6px 10px 6px 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .selecionado-item .remover {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Fotos */
+  .upload-zone {
+    border: 2px dashed #93c5fd;
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .upload-zone:hover {
+    background: #dbeafe;
+  }
+
+  .upload-zone p {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .upload-zone span {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .preview-fotos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .foto-card {
+    position: relative;
+    background: var(--surface-alt);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 6px;
+  }
+
+  .foto-thumb-wrap {
+    position: relative;
+    width: 100%;
+    height: 95px;
+  }
+
+  .foto-thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+  }
+
+  .foto-thumb-wrap .remover {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: var(--danger);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Botões */
+  button {
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.2s, background 0.2s;
+  }
+
+  button:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 15px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 16px;
+    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.28);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+
+  .btn-sm {
+    padding: 9px 14px;
+    font-size: 13.5px;
+    width: auto;
+  }
+
+  .btn-outline {
+    background: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    background: var(--surface-alt);
+  }
+
+  .btn-soft-blue {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #bfdbfe;
+  }
+
+  .btn-success {
+    background: var(--success);
+    color: #ffffff;
+  }
+
+  .btn-wpp {
+    background: var(--wpp);
+    color: #ffffff;
+  }
+
+  .btn-warning {
+    background: var(--warning);
+    color: #ffffff;
+  }
+
+  .btn-danger {
+    background: var(--danger);
+    color: #ffffff;
+  }
+
+  .btn-purple {
+    background: var(--purple);
+    color: #ffffff;
+  }
+
+  /* Preview & Ações Finais */
+  .previa-box {
+    display: none;
+    margin-top: 18px;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .previa-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    margin-bottom: 8px;
+    display: block;
+    font-weight: 700;
+  }
+
+  .acoes-finais {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .acoes-finais button {
+    padding: 13px 10px;
+    font-size: 13.5px;
+    width: 100%;
+  }
+
+  .lembrete-wpp {
+    display: none;
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .link-grupo-box {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    color: #14532d;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .link-grupo-box a {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: var(--wpp);
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 13px;
+  }
+
+  .link-grupo-box a:hover {
+    filter: brightness(0.95);
+  }
+
+  .notificacao-numero-box {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    color: #1e3a8a;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .notificacao-numero-box a {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 13px;
+  }
+
+  .notificacao-numero-box a:hover {
+    background: var(--accent-hover);
+  }
+
+  @media (max-width: 500px) {
+    .acoes-finais {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Alertas */
+  .alert {
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-top: 12px;
+    display: none;
+  }
+
+  .alert-success {
+    background: var(--success-soft);
+    color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+
+  .alert-info {
+    background: var(--accent-soft);
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+  }
+
+  .alert-error {
+    background: var(--danger-soft);
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+
+  /* Admin */
+  .painel-senha,
+  .painel-admin {
+    display: none;
+    background: var(--surface);
+    border: 1.5px solid #ddd6fe;
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-top: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .painel-admin h3 {
+    color: var(--purple);
+    font-size: 17px;
+    margin-bottom: 14px;
+  }
+
+  .tabs-admin {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .aba-btn {
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    padding: 8px 13px;
+    font-size: 13px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  .aba-btn.ativa {
+    background: var(--purple);
+    color: #ffffff;
+  }
+
+  .aba-conteudo {
+    display: none;
+  }
+
+  .aba-conteudo.ativa {
+    display: block;
+  }
+
+  .aba-conteudo h4 {
+    color: var(--primary);
+    font-size: 14.5px;
+    margin-bottom: 10px;
+  }
+
+  .lista-nomes-admin {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    margin: 8px 0 12px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+
+  .nome-item-admin {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .nome-item-admin:last-child {
+    border-bottom: none;
+  }
+
+  .add-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .aviso-pequeno {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin: 6px 0 12px;
+    line-height: 1.4;
+  }
+
+  .rodape {
+    text-align: center;
+    margin-top: 28px;
+    color: var(--text-muted);
+    font-size: 12.5px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-text">
+        <h1>Registro de Atividades</h1>
+        <p>Relatório Diário de Obra — RDO</p>
+      </div>
+    </div>
+    <button type="button" class="btn-admin-top" onclick="abrirSenha()">Admin</button>
+  </div>
+</header>
+
+<main class="container" id="formApp">
+  <div class="banner-info" id="avisoPrincipal">Preencha os dados da atividade e selecione os colaboradores da equipe de Elétrica</div>
+
+  <!-- 1. Identificação -->
+  <section class="section-card">
+    <div class="section-header">
+      <div class="section-title-group">
+        <span class="step-badge">01</span>
+        <h2>Identificação</h2>
+      </div>
+      <span class="area-badge">Elétrica</span>
+    </div>
+
+    <div class="field">
+      <label for="quemEnvia">Responsável pelo Envio (Seu Nome) <span class="req">*</span></label>
+      <input type="text" id="quemEnvia" placeholder="Digite seu nome">
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="local">Local / Subestação / Painel <span class="req">*</span></label>
+        <input type="text" id="local" placeholder="Ex: Subestação 2">
+      </div>
+      <div class="field">
+        <label for="dataAtividade">Data da Atividade <span class="req">*</span></label>
+        <input type="date" id="dataAtividade">
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Descrição e Evidências -->
+  <section class="section-card">
+    <div class="section-header">
+      <div class="section-title-group">
+        <span class="step-badge">02</span>
+        <h2>Descrição e Evidências</h2>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="desc">Descrição Detalhada da Atividade <span class="req">*</span></label>
+      <textarea id="desc" placeholder="Descreva detalhadamente o que foi realizado..."></textarea>
+    </div>
+
+    <div class="field">
+      <label>Fotos da Atividade (opcional)</label>
+      <input type="file" id="inputFotos" accept="image/*" multiple style="display:none;" onchange="processarFotos(this.files)">
+      <div class="upload-zone" onclick="document.getElementById('inputFotos').click()">
+        <p>+ Selecionar Fotos</p>
+        <span>Toque para adicionar uma ou mais imagens (compactação automática)</span>
+      </div>
+      <div class="preview-fotos" id="previewFotos"></div>
+    </div>
+  </section>
+
+  <!-- 3. Equipe Elétrica -->
+  <section class="section-card">
+    <div class="section-header">
+      <div class="section-title-group">
+        <span class="step-badge">03</span>
+        <h2>Equipe da Elétrica</h2>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Participantes da Equipe <span class="req">*</span></label>
+      <div class="toolbar-equipe">
+        <button type="button" class="btn-sm btn-soft-blue" onclick="alternarLista()">
+          Selecionar Colaboradores <span id="seta">▼</span>
+        </button>
+        <button type="button" class="btn-sm btn-outline" onclick="limparSelecao()">Limpar Todos</button>
+      </div>
+
+      <div id="filtroEquipeWrap" class="busca-equipe" style="display:none;">
+        <input type="text" id="filtroEquipe" placeholder="Buscar colaborador pelo nome..." oninput="renderizarListaNomes()">
+      </div>
+
+      <div id="listaNomes" class="lista-selecao-multipla" style="display:none;"></div>
+      <button type="button" id="btnConfirmarLista" class="btn-sm btn-success" style="display:none; margin-bottom:10px;" onclick="confirmarSelecao()">Confirmar Seleção</button>
+
+      <div class="selecionados" id="selecionados"></div>
+    </div>
+  </section>
+
+  <!-- 4. Status, Materiais e Observações -->
+  <section class="section-card">
+    <div class="section-header">
+      <div class="section-title-group">
+        <span class="step-badge">04</span>
+        <h2>Status, Materiais e Observações</h2>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="status">Status da Atividade</label>
+      <select id="status">
+        <option>Concluída</option>
+        <option>Parcialmente Concluída</option>
+        <option>Em Andamento</option>
+        <option>Pendente</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="materiais">Materiais Pendentes / Faltantes</label>
+      <textarea id="materiais" placeholder="Liste o que está faltando (deixe vazio se não houver)..."></textarea>
+    </div>
+
+    <div class="field">
+      <label for="obs">Observações / Pendências Técnicas</label>
+      <textarea id="obs" placeholder="Informações adicionais ou pendências técnicas (opcional)..."></textarea>
+    </div>
+
+    <div id="erroValidacao" class="alert alert-error"></div>
+
+    <button type="button" class="btn-primary" onclick="montarMensagem()">Gerar Resumo do RDO</button>
+
+    <div id="previa" class="previa-box">
+      <span class="previa-label">Pré-visualização da Mensagem</span>
+      <div id="textoMensagem"></div>
+    </div>
+
+    <div id="lembreteWpp" class="lembrete-wpp">
+      <strong>Dica no WhatsApp:</strong> o texto da mensagem já fica copiado automaticamente ao enviar ou copiar. Se o WhatsApp anexar apenas as fotos sem preencher a legenda, basta tocar no campo de legenda/mensagem e escolher <strong>Colar</strong>.
+    </div>
+
+    <div id="linkGrupoBox" class="link-grupo-box">
+      <div id="linkGrupoTexto"></div>
+      <a id="linkGrupoDireto" href="https://chat.whatsapp.com/E0NTlX2jqwa6BAOnYFiWFi?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">Abrir Grupo no WhatsApp</a>
+    </div>
+
+    <div id="notificacaoNumeroBox" class="notificacao-numero-box">
+      <div id="notificacaoNumeroTexto"></div>
+      <a id="linkNotificacaoNumero" href="#" target="_blank" rel="noopener noreferrer">Enviar Aviso ao Número Configurado</a>
+    </div>
+
+    <div id="avisoCopiado" class="alert alert-info">Mensagem copiada!</div>
+    <div id="avisoFallbackWpp" class="alert alert-info"></div>
+    <div id="sucessoMsg" class="alert alert-success">Mensagem pronta para envio pelo WhatsApp!</div>
+
+    <div class="acoes-finais" id="acoesFinais" style="display:none;">
+      <button type="button" id="btnCopiar" class="btn-soft-blue" onclick="copiarMensagem()">Copiar Mensagem</button>
+      <button type="button" id="btnWpp" class="btn-wpp" onclick="abrirWpp()">Enviar no WhatsApp</button>
+      <button type="button" id="btnBaixarFotos" class="btn-outline" style="display:none;" onclick="baixarFotos()">Baixar Fotos</button>
+      <button type="button" id="btnNovo" class="btn-warning" onclick="novoRegistro()">Novo Registro</button>
+    </div>
+  </section>
+
+  <!-- Painel Senha Admin -->
+  <div class="painel-senha" id="painelSenha">
+    <div class="field">
+      <label for="senhaAdmin">Senha de Administrador</label>
+      <input type="password" id="senhaAdmin" placeholder="••••">
+    </div>
+    <div style="display:flex; gap:10px; margin-top:12px;">
+      <button type="button" class="btn-sm btn-purple" style="flex:1; padding:12px;" onclick="verificarSenha()">Entrar</button>
+      <button type="button" class="btn-sm btn-outline" style="padding:12px;" onclick="fecharSenha()">Cancelar</button>
+    </div>
+    <p id="erroSenha" class="alert alert-error">Senha incorreta!</p>
+  </div>
+
+  <!-- Painel Admin -->
+  <div class="painel-admin" id="painelAdmin">
+    <h3>Painel de Administração — Elétrica</h3>
+    <div class="tabs-admin">
+      <button type="button" class="aba-btn ativa" onclick="trocarAba(0)">Equipe Elétrica</button>
+      <button type="button" class="aba-btn" onclick="trocarAba(1)">Grupo WhatsApp</button>
+      <button type="button" class="aba-btn" onclick="trocarAba(2)">Avisos</button>
+      <button type="button" class="aba-btn" onclick="trocarAba(3)">Segurança</button>
+    </div>
+
+    <div class="aba-conteudo ativa" id="aba0">
+    <h4>Gerenciamento da Equipe de Elétrica</h4>
+    <p id="statusSincronizacaoEquipe" class="aviso-pequeno">Sincronização na nuvem: ativa (compartilhada entre aparelhos).</p>
+    <div class="lista-nomes-admin" id="listaEle"></div>
+    <div class="add-row">
+      <input type="text" id="novoNomeEle" placeholder="Nome do colaborador">
+      <button type="button" class="btn-sm btn-soft-blue" onclick="adicionarNome()">Adicionar</button>
+    </div>
+  </div>
+
+    <div class="aba-conteudo" id="aba1">
+      <h4>Link do Grupo WhatsApp (Elétrica)</h4>
+      <div class="field">
+        <label for="linkEle">URL do Grupo da Elétrica</label>
+        <input type="text" id="linkEle" placeholder="https://chat.whatsapp.com/...">
+      </div>
+      <div class="field">
+        <label for="numeroAvisoWpp">Número Específico para Aviso de RDO Enviado (opcional)</label>
+        <input type="text" id="numeroAvisoWpp" placeholder="Ex: 5527999999999 (DDI + DDD + número)">
+      </div>
+      <button type="button" class="btn-sm btn-outline" onclick="restaurarLinkPadrao()">Restaurar Padrão</button>
+    </div>
+
+    <div class="aba-conteudo" id="aba2">
+      <h4>Aviso Principal do Aplicativo</h4>
+      <div class="field">
+        <label for="avisoPrincipalTexto">Texto do Banner Superior</label>
+        <textarea id="avisoPrincipalTexto" placeholder="Digite o aviso exibido no topo..."></textarea>
+      </div>
+    </div>
+
+    <div class="aba-conteudo" id="aba3">
+      <h4>Salvar Alterações e Fechar Painel</h4>
+      <p class="aviso-pequeno">As alterações salvas ficam disponíveis neste aparelho e são enviadas para sincronização na nuvem.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn-sm btn-success" onclick="salvarConfig()">Salvar Configurações</button>
+        <button type="button" class="btn-sm btn-outline" onclick="fecharAdmin()">Fechar</button>
+      </div>
+      <div id="salvoOk" class="alert alert-success">Configurações salvas!</div>
+    </div>
+  </div>
+
+  <footer class="rodape">Desenvolvido por Cristiano Bastos</footer>
+</main>
+
+<script>
+const AREA_FIXA = "Elétrica";
+const LINK_GRUPO_ELETRICA = "https://chat.whatsapp.com/E0NTlX2jqwa6BAOnYFiWFi?s=cl&p=a&iam=2";
+const NUMERO_AVISO_PADRAO = "";
+const URL_API_NUVEM = "https://script.google.com/macros/s/AKfycbx9sLjM-plhoIr3D_aT7hch7cji8IxRNTJva0PywNutOoPtE3ATkmU8d_chRm7DpApLhA/exec";
+
+const PADRAO = {
+  senha: "5863",
+  links: {
+    "Elétrica": LINK_GRUPO_ELETRICA
+  },
+  numeroAvisoWpp: NUMERO_AVISO_PADRAO,
+  equipeEletrica: [
+    "Arlan", "Renison", "Juracy", "Rildo", "Steve", "Chrystian",
+    "Elias", "Jackson", "Marcelo", "Cleber", "Heberson", "Jaudecy",
+    "Lázaro", "Maicon", "Matheus", "Rafael"
+  ],
+  avisos: {
+    principal: "Preencha os dados da atividade e selecione os colaboradores da equipe de Elétrica"
+  }
+};
+
+let cfg = {};
+let selecionados = [];
+let listaAberta = false;
+let fotosBase64 = [];
+let mensagemFinal = "";
+
+// Converte data ISO (AAAA-MM-DD) para DD/MM/AAAA
+function formatarDataBR(dataISO) {
+  if (!dataISO) return "";
+  const partes = dataISO.split("-");
+  if (partes.length !== 3) return dataISO;
+  return `${partes[2]}/${partes[1]}/${partes[0]}`;
+}
+
+function mostrarErroValidacao(msg) {
+  const el = document.getElementById("erroValidacao");
+  el.textContent = msg;
+  el.style.display = "block";
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function limparErroValidacao() {
+  document.getElementById("erroValidacao").style.display = "none";
+}
+
+// Redimensiona e comprime fotos para envio rápido
+async function reduzirFoto(arquivo) {
+  return new Promise((resolver, rejeitar) => {
+    const leitor = new FileReader();
+    leitor.onerror = () => rejeitar(new Error("Falha ao ler arquivo"));
+    leitor.onload = e => {
+      const img = new Image();
+      img.onerror = () => rejeitar(new Error("Falha ao carregar imagem"));
+      img.onload = () => {
+        const MAX = 900;
+        let l = img.width, a = img.height;
+        if (l > MAX || a > MAX) {
+          if (l > a) { a = Math.round((a / l) * MAX); l = MAX; }
+          else { l = Math.round((l / a) * MAX); a = MAX; }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = l;
+        canvas.height = a;
+        canvas.getContext("2d").drawImage(img, 0, 0, l, a);
+        resolver(canvas.toDataURL("image/jpeg", 0.7));
+      };
+      img.src = e.target.result;
+    };
+    leitor.readAsDataURL(arquivo);
+  });
+}
+
+function renderizarFotos() {
+  const preview = document.getElementById("previewFotos");
+  preview.innerHTML = "";
+  fotosBase64.forEach((foto, i) => {
+    const card = document.createElement("div");
+    card.className = "foto-card";
+
+    const thumbWrap = document.createElement("div");
+    thumbWrap.className = "foto-thumb-wrap";
+
+    const img = document.createElement("img");
+    img.src = foto;
+    img.alt = `Foto ${i + 1}`;
+
+    const btnRemover = document.createElement("button");
+    btnRemover.type = "button";
+    btnRemover.className = "remover";
+    btnRemover.textContent = "×";
+    btnRemover.onclick = () => removerFoto(i);
+
+    thumbWrap.appendChild(img);
+    thumbWrap.appendChild(btnRemover);
+    card.appendChild(thumbWrap);
+    preview.appendChild(card);
+  });
+}
+
+async function processarFotos(arquivos) {
+  try {
+    for (let i = 0; i < arquivos.length; i++) {
+      const fotoReduzida = await reduzirFoto(arquivos[i]);
+      fotosBase64.push(fotoReduzida);
+    }
+    document.getElementById("inputFotos").value = "";
+    renderizarFotos();
+  } catch (e) {
+    mostrarErroValidacao("Não foi possível processar uma das fotos selecionadas.");
+  }
+}
+
+function removerFoto(indice) {
+  fotosBase64.splice(indice, 1);
+  renderizarFotos();
+}
+
+function carregarConfiguracoes() {
+  const salvas = localStorage.getItem("configRDO");
+  if (salvas) {
+    try {
+      const parsed = JSON.parse(salvas);
+      const equipeSalva = Array.isArray(parsed.equipeEletrica)
+        ? parsed.equipeEletrica
+        : (parsed.equipes && Array.isArray(parsed.equipes["Elétrica"]))
+          ? parsed.equipes["Elétrica"]
+          : [...PADRAO.equipeEletrica];
+
+      const linkSalvo =
+        (parsed.links && typeof parsed.links["Elétrica"] === "string" && parsed.links["Elétrica"].trim())
+          ? parsed.links["Elétrica"].trim()
+          : (typeof parsed.linkGrupoEletrica === "string" && parsed.linkGrupoEletrica.trim())
+            ? parsed.linkGrupoEletrica.trim()
+            : LINK_GRUPO_ELETRICA;
+
+      const numeroSalvo =
+        typeof parsed.numeroAvisoWpp === "string"
+          ? parsed.numeroAvisoWpp.replace(/\D/g, "")
+          : NUMERO_AVISO_PADRAO;
+
+      cfg = {
+        senha: parsed.senha || PADRAO.senha,
+        links: {
+          "Elétrica": linkSalvo
+        },
+        numeroAvisoWpp: numeroSalvo,
+        equipeEletrica: equipeSalva,
+        avisos: { ...PADRAO.avisos, ...(parsed.avisos || {}) }
+      };
+    } catch (e) {
+      cfg = {
+        senha: PADRAO.senha,
+        links: { "Elétrica": LINK_GRUPO_ELETRICA },
+        numeroAvisoWpp: NUMERO_AVISO_PADRAO,
+        equipeEletrica: [...PADRAO.equipeEletrica],
+        avisos: { ...PADRAO.avisos }
+      };
+    }
+  } else {
+    cfg = {
+      senha: PADRAO.senha,
+      links: { "Elétrica": LINK_GRUPO_ELETRICA },
+      numeroAvisoWpp: NUMERO_AVISO_PADRAO,
+      equipeEletrica: [...PADRAO.equipeEletrica],
+      avisos: { ...PADRAO.avisos }
+    };
+  }
+}
+
+function atualizarStatusNuvem(texto) {
+  const el = document.getElementById("statusSincronizacaoEquipe");
+  if (el) {
+    el.textContent = texto;
+  }
+}
+
+async function sincronizarEquipeDaNuvem() {
+  if (!URL_API_NUVEM) return;
+  try {
+    const resp = await fetch(`${URL_API_NUVEM}?acao=obterEquipeEletrica`, {
+      method: "GET",
+      cache: "no-store"
+    });
+    if (!resp.ok) return;
+    const data = await resp.json();
+    const listaRemota = Array.isArray(data)
+      ? data
+      : Array.isArray(data?.equipeEletrica)
+        ? data.equipeEletrica
+        : null;
+
+    if (listaRemota && listaRemota.length > 0) {
+      cfg.equipeEletrica = [...new Set(listaRemota.map(n => String(n).trim()).filter(Boolean))];
+      localStorage.setItem("configRDO", JSON.stringify(cfg));
+      selecionados = selecionados.filter(n => cfg.equipeEletrica.includes(n));
+      renderizarListaNomes();
+      atualizarExibicaoSelecionados();
+      if (document.getElementById("painelAdmin")?.style.display === "block") {
+        carregarListaEquipeAdmin();
+      }
+      atualizarStatusNuvem("Sincronização na nuvem: equipe atualizada com sucesso.");
+    }
+  } catch (e) {
+    atualizarStatusNuvem("Sincronização na nuvem: usando cache local (sem conexão ou endpoint GET não configurado).");
+  }
+}
+
+async function salvarEquipeNaNuvem(listaEquipe) {
+  if (!URL_API_NUVEM) return;
+  try {
+    atualizarStatusNuvem("Sincronização na nuvem: salvando equipe para todos os aparelhos...");
+    await fetch(URL_API_NUVEM, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        acao: "salvarEquipeEletrica",
+        equipeEletrica: listaEquipe,
+        links: cfg.links,
+        numeroAvisoWpp: cfg.numeroAvisoWpp,
+        avisos: cfg.avisos
+      })
+    });
+    atualizarStatusNuvem("Sincronização na nuvem: equipe enviada para compartilhamento.");
+  } catch (e) {
+    atualizarStatusNuvem("Sincronização na nuvem: salvo localmente; falha ao enviar para a nuvem.");
+  }
+}
+
+function exibirLinkGrupoNaTela(linkGrupo, mensagemInstrucao) {
+  const box = document.getElementById("linkGrupoBox");
+  const textoEl = document.getElementById("linkGrupoTexto");
+  atualizarLinkGrupoVisual(linkGrupo);
+  if (textoEl && mensagemInstrucao) {
+    textoEl.textContent = mensagemInstrucao;
+  }
+  if (box) {
+    box.style.display = "block";
+  }
+}
+
+function obterLinkGrupoEletrica() {
+  const linkSalvo = cfg?.links?.["Elétrica"];
+  if (typeof linkSalvo === "string" && linkSalvo.trim()) {
+    return linkSalvo.trim();
+  }
+  return LINK_GRUPO_ELETRICA;
+}
+
+function obterNumeroAvisoWpp() {
+  if (!cfg || typeof cfg.numeroAvisoWpp !== "string") {
+    return NUMERO_AVISO_PADRAO;
+  }
+  return cfg.numeroAvisoWpp.replace(/\D/g, "");
+}
+
+function atualizarLinkGrupoVisual(linkGrupo) {
+  const linkFinal = (typeof linkGrupo === "string" && linkGrupo.trim())
+    ? linkGrupo.trim()
+    : obterLinkGrupoEletrica();
+  const anchor = document.getElementById("linkGrupoDireto");
+  if (anchor) {
+    anchor.href = linkFinal;
+  }
+}
+
+function montarTextoConfirmacaoRdo(nomeResponsavel) {
+  const nome = (nomeResponsavel || "").trim() || "Responsável";
+  return `RDO de ${nome} foi enviado`;
+}
+
+function atualizarNotificacaoNumeroWpp(nomeResponsavel) {
+  const box = document.getElementById("notificacaoNumeroBox");
+  const textoEl = document.getElementById("notificacaoNumeroTexto");
+  const linkEl = document.getElementById("linkNotificacaoNumero");
+  const numero = obterNumeroAvisoWpp();
+
+  if (!box || !textoEl || !linkEl) return;
+
+  if (!numero) {
+    box.style.display = "none";
+    return;
+  }
+
+  const textoConfirmacao = montarTextoConfirmacaoRdo(nomeResponsavel);
+  textoEl.textContent = `Confirmação para +${numero}: "${textoConfirmacao}"`;
+  linkEl.href = `https://wa.me/${numero}?text=${encodeURIComponent(textoConfirmacao)}`;
+  box.style.display = "block";
+}
+
+function iniciar() {
+  carregarConfiguracoes();
+  document.getElementById("avisoPrincipal").textContent = cfg.avisos.principal;
+  atualizarLinkGrupoVisual(obterLinkGrupoEletrica());
+  renderizarListaNomes();
+  atualizarExibicaoSelecionados();
+  sincronizarEquipeDaNuvem();
+}
+
+function abrirSenha() {
+  carregarConfiguracoes();
+  document.getElementById("painelSenha").style.display = "block";
+  document.getElementById("senhaAdmin").value = "";
+  document.getElementById("erroSenha").style.display = "none";
+  document.getElementById("painelSenha").scrollIntoView({ behavior: "smooth" });
+}
+
+function fecharSenha() {
+  document.getElementById("painelSenha").style.display = "none";
+}
+
+function verificarSenha() {
+  carregarConfiguracoes();
+  if (document.getElementById("senhaAdmin").value === cfg.senha) {
+    fecharSenha();
+    abrirPainelAdmin();
+  } else {
+    document.getElementById("erroSenha").style.display = "block";
+  }
+}
+
+function abrirPainelAdmin() {
+  carregarConfiguracoes();
+  document.getElementById("linkEle").value = obterLinkGrupoEletrica();
+  document.getElementById("numeroAvisoWpp").value = obterNumeroAvisoWpp();
+  document.getElementById("avisoPrincipalTexto").value = cfg.avisos.principal;
+  carregarListaEquipeAdmin();
+  document.getElementById("painelAdmin").style.display = "block";
+  document.getElementById("painelAdmin").scrollIntoView({ behavior: "smooth" });
+}
+
+function fecharAdmin() {
+  document.getElementById("painelAdmin").style.display = "none";
+  document.getElementById("avisoPrincipal").textContent = cfg.avisos.principal;
+}
+
+function trocarAba(n) {
+  document.querySelectorAll(".aba-btn").forEach((b, i) => b.classList.toggle("ativa", i === n));
+  document.querySelectorAll(".aba-conteudo").forEach((c, i) => c.classList.toggle("ativa", i === n));
+}
+
+function carregarListaEquipeAdmin() {
+  const div = document.getElementById("listaEle");
+  div.innerHTML = "";
+  const ordenada = [...cfg.equipeEletrica].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  ordenada.forEach(nome => {
+    const idxReal = cfg.equipeEletrica.indexOf(nome);
+    const item = document.createElement("div");
+    item.className = "nome-item-admin";
+    const span = document.createElement("span");
+    span.textContent = nome;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-sm btn-danger";
+    btn.style.padding = "5px 10px";
+    btn.style.fontSize = "12px";
+    btn.textContent = "Excluir";
+    btn.onclick = () => excluirNome(idxReal);
+    item.appendChild(span);
+    item.appendChild(btn);
+    div.appendChild(item);
+  });
+}
+
+function adicionarNome() {
+  const input = document.getElementById("novoNomeEle");
+  const nome = input.value.trim();
+  if (!nome) return;
+  if (!cfg.equipeEletrica.includes(nome)) {
+    cfg.equipeEletrica.push(nome);
+  }
+  input.value = "";
+  localStorage.setItem("configRDO", JSON.stringify(cfg));
+  carregarListaEquipeAdmin();
+  renderizarListaNomes();
+  salvarEquipeNaNuvem(cfg.equipeEletrica);
+}
+
+function excluirNome(idx) {
+  if (idx < 0 || idx >= cfg.equipeEletrica.length) return;
+  const removido = cfg.equipeEletrica[idx];
+  cfg.equipeEletrica.splice(idx, 1);
+  selecionados = selecionados.filter(n => n !== removido);
+  localStorage.setItem("configRDO", JSON.stringify(cfg));
+  carregarListaEquipeAdmin();
+  renderizarListaNomes();
+  atualizarExibicaoSelecionados();
+  salvarEquipeNaNuvem(cfg.equipeEletrica);
+}
+
+function salvarConfig() {
+  const linkDigitado = document.getElementById("linkEle").value.trim();
+  const numeroDigitado = document.getElementById("numeroAvisoWpp").value.replace(/\D/g, "");
+  cfg.links = {
+    "Elétrica": linkDigitado || LINK_GRUPO_ELETRICA
+  };
+  cfg.numeroAvisoWpp = numeroDigitado;
+  cfg.avisos.principal = document.getElementById("avisoPrincipalTexto").value;
+  localStorage.setItem("configRDO", JSON.stringify(cfg));
+  salvarEquipeNaNuvem(cfg.equipeEletrica);
+  atualizarLinkGrupoVisual(cfg.links["Elétrica"]);
+  atualizarNotificacaoNumeroWpp();
+  document.getElementById("salvoOk").style.display = "block";
+  setTimeout(() => {
+    document.getElementById("salvoOk").style.display = "none";
+    fecharAdmin();
+  }, 1500);
+}
+
+function restaurarLinkPadrao() {
+  document.getElementById("linkEle").value = LINK_GRUPO_ELETRICA;
+  document.getElementById("numeroAvisoWpp").value = NUMERO_AVISO_PADRAO;
+  cfg.links = {
+    "Elétrica": LINK_GRUPO_ELETRICA
+  };
+  cfg.numeroAvisoWpp = NUMERO_AVISO_PADRAO;
+  localStorage.setItem("configRDO", JSON.stringify(cfg));
+  atualizarLinkGrupoVisual(LINK_GRUPO_ELETRICA);
+  atualizarNotificacaoNumeroWpp();
+}
+
+function renderizarListaNomes() {
+  carregarConfiguracoes();
+  const lista = document.getElementById("listaNomes");
+  const filtro = (document.getElementById("filtroEquipe")?.value || "").trim().toLowerCase();
+  lista.innerHTML = "";
+
+  const nomesFiltrados = [...cfg.equipeEletrica]
+    .sort((a, b) => a.localeCompare(b, "pt-BR"))
+    .filter(nome => !filtro || nome.toLowerCase().includes(filtro));
+
+  if (nomesFiltrados.length === 0) {
+    const vazio = document.createElement("div");
+    vazio.className = "item-opcao";
+    vazio.textContent = "Nenhum colaborador encontrado.";
+    lista.appendChild(vazio);
+    return;
+  }
+
+  nomesFiltrados.forEach((nome, idx) => {
+    const estaSelecionado = selecionados.includes(nome);
+    const div = document.createElement("div");
+    div.className = `item-opcao ${estaSelecionado ? "selecionado" : ""}`;
+    const checkboxId = `col_${idx}_${nome.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
+
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.id = checkboxId;
+    cb.checked = estaSelecionado;
+    cb.onchange = () => toggleNome(nome);
+
+    const lbl = document.createElement("label");
+    lbl.htmlFor = checkboxId;
+    lbl.style.margin = "0";
+    lbl.style.flex = "1";
+    lbl.style.cursor = "pointer";
+    lbl.style.fontWeight = "inherit";
+    lbl.textContent = nome;
+
+    div.appendChild(cb);
+    div.appendChild(lbl);
+    lista.appendChild(div);
+  });
+}
+
+function alternarLista() {
+  listaAberta = !listaAberta;
+  document.getElementById("filtroEquipeWrap").style.display = listaAberta ? "block" : "none";
+  document.getElementById("listaNomes").style.display = listaAberta ? "block" : "none";
+  document.getElementById("btnConfirmarLista").style.display = listaAberta ? "inline-block" : "none";
+  document.getElementById("seta").textContent = listaAberta ? "▲" : "▼";
+  if (listaAberta) {
+    renderizarListaNomes();
+  }
+}
+
+function toggleNome(nome) {
+  if (selecionados.includes(nome)) {
+    selecionados = selecionados.filter(n => n !== nome);
+  } else {
+    selecionados.push(nome);
+  }
+  renderizarListaNomes();
+  atualizarExibicaoSelecionados();
+}
+
+function confirmarSelecao() {
+  if (listaAberta) {
+    alternarLista();
+  }
+}
+
+function atualizarExibicaoSelecionados() {
+  const c = document.getElementById("selecionados");
+  c.innerHTML = "";
+  selecionados.forEach(nome => {
+    const span = document.createElement("span");
+    span.className = "selecionado-item";
+
+    const txt = document.createElement("span");
+    txt.textContent = nome;
+
+    const btnRem = document.createElement("button");
+    btnRem.type = "button";
+    btnRem.className = "remover";
+    btnRem.textContent = "×";
+    btnRem.onclick = () => {
+      selecionados = selecionados.filter(x => x !== nome);
+      renderizarListaNomes();
+      atualizarExibicaoSelecionados();
+    };
+
+    span.appendChild(txt);
+    span.appendChild(btnRem);
+    c.appendChild(span);
+  });
+}
+
+function limparSelecao() {
+  selecionados = [];
+  renderizarListaNomes();
+  atualizarExibicaoSelecionados();
+}
+
+function copiarTextoSeguro(texto) {
+  if (!texto) return;
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    navigator.clipboard.writeText(texto).catch(() => {
+      copiarViaExecCommand(texto);
+    });
+  } else {
+    copiarViaExecCommand(texto);
+  }
+}
+
+function copiarViaExecCommand(texto) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = texto;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  } catch (e) {
+    // Ignora falha em ambiente restrito
+  }
+}
+
+function montarMensagem() {
+  limparErroValidacao();
+
+  const quem = document.getElementById("quemEnvia").value.trim();
+  const local = document.getElementById("local").value.trim();
+  const data = document.getElementById("dataAtividade").value.trim();
+  const desc = document.getElementById("desc").value.trim();
+  const status = document.getElementById("status").value.trim();
+  const materiais = document.getElementById("materiais").value.trim();
+  const obs = document.getElementById("obs").value.trim();
+
+  if (!quem) return mostrarErroValidacao("Informe seu nome (Responsável pelo Envio).");
+  if (!local) return mostrarErroValidacao("Informe o Local / Subestação / Painel.");
+  if (!data) return mostrarErroValidacao("Informe a Data da Atividade.");
+  if (!desc) return mostrarErroValidacao("Preencha a Descrição Detalhada da Atividade.");
+  if (!selecionados.length) return mostrarErroValidacao("Selecione ao menos um participante da equipe de Elétrica.");
+
+  const dataFormatada = formatarDataBR(data);
+
+  const linhas = [
+    `REGISTRO DE ATIVIDADE - ${AREA_FIXA.toUpperCase()}`,
+    `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+    `Data/Hora: ${new Date().toLocaleString("pt-BR")}`
+  ];
+
+  if (quem) linhas.push(`Responsável: ${quem}`);
+  if (local) linhas.push(`Local: ${local}`);
+  if (dataFormatada) linhas.push(`Data Atividade: ${dataFormatada}`);
+  if (desc) linhas.push(`Descrição:\n${desc}`);
+  if (selecionados.length) linhas.push(`Participantes:\n${selecionados.join(", ")}`);
+  if (status) linhas.push(`Status: ${status}`);
+  if (materiais) linhas.push(`Materiais Pendentes: ${materiais}`);
+  if (obs) linhas.push(`Observações: ${obs}`);
+  if (fotosBase64.length > 0) linhas.push(`Fotos anexadas: ${fotosBase64.length}`);
+
+  mensagemFinal = linhas.join("\n");
+
+  document.getElementById("textoMensagem").textContent = mensagemFinal;
+  document.getElementById("previa").style.display = "block";
+  document.getElementById("lembreteWpp").style.display = "block";
+  document.getElementById("acoesFinais").style.display = "grid";
+  document.getElementById("btnBaixarFotos").style.display = fotosBase64.length > 0 ? "inline-block" : "none";
+  document.getElementById("sucessoMsg").style.display = "block";
+  document.getElementById("avisoCopiado").style.display = "none";
+  atualizarNotificacaoNumeroWpp(quem);
+  document.getElementById("previa").scrollIntoView({ behavior: "smooth" });
+}
+
+function copiarMensagem() {
+  if (!mensagemFinal) return;
+  copiarTextoSeguro(mensagemFinal);
+  document.getElementById("avisoCopiado").style.display = "block";
+  setTimeout(() => {
+    document.getElementById("avisoCopiado").style.display = "none";
+  }, 3500);
+}
+
+function baixarFotos() {
+  fotosBase64.forEach((dataUrl, idx) => {
+    const a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = `RDO_Eletrica_${idx + 1}.jpg`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+}
+
+function abrirPaginaGrupoWhatsapp(linkGrupo, mensagemInstrucao) {
+  exibirLinkGrupoNaTela(linkGrupo, mensagemInstrucao);
+  const nomeResponsavel = document.getElementById("quemEnvia")?.value || "";
+  atualizarNotificacaoNumeroWpp(nomeResponsavel);
+
+  let abriuJanela = false;
+  try {
+    const novaJanela = window.open(linkGrupo, "_blank", "noopener,noreferrer");
+    if (novaJanela) {
+      abriuJanela = true;
+    }
+  } catch (e) {
+    abriuJanela = false;
+  }
+
+  const numeroAviso = obterNumeroAvisoWpp();
+  if (numeroAviso) {
+    const textoAviso = montarTextoConfirmacaoRdo(nomeResponsavel);
+    const urlAviso = `https://wa.me/${numeroAviso}?text=${encodeURIComponent(textoAviso)}`;
+    try {
+      window.open(urlAviso, "_blank", "noopener,noreferrer");
+    } catch (e) {
+      // Caso bloqueado, o botão direto na tela continua disponível
+    }
+  }
+
+  if (!abriuJanela) {
+    mostrarAvisoFallbackWpp(
+      "A mensagem foi copiada. Seu navegador bloqueou a abertura automática da janela — toque em 'Abrir Grupo no WhatsApp' abaixo e cole (Colar / Ctrl+V)."
+    );
+  } else {
+    mostrarAvisoFallbackWpp(
+      `Mensagem copiada! Abrindo o grupo da Elétrica (${linkGrupo}) — basta colar (Colar / Ctrl+V) e enviar.`
+    );
+  }
+}
+
+// Envia fotos + mensagem pelo compartilhamento nativo do celular (WhatsApp) e/ou abre o grupo configurado
+async function abrirWpp() {
+  if (!mensagemFinal) {
+    montarMensagem();
+    if (!mensagemFinal) return;
+  }
+
+  document.getElementById("avisoFallbackWpp").style.display = "none";
+  document.getElementById("linkGrupoBox").style.display = "none";
+  copiarTextoSeguro(mensagemFinal);
+
+  const linkGrupo = obterLinkGrupoEletrica();
+  const quem = document.getElementById("quemEnvia")?.value || "";
+  atualizarNotificacaoNumeroWpp(quem);
+
+  if (fotosBase64.length > 0 && typeof navigator.share === "function") {
+    try {
+      const arquivos = await Promise.all(
+        fotosBase64.map(async (dataUrl, idx) => {
+          const resp = await fetch(dataUrl);
+          const blob = await resp.blob();
+          return new File([blob], `RDO_Eletrica_${idx + 1}.jpg`, { type: "image/jpeg" });
+        })
+      );
+
+      if (typeof navigator.canShare === "function" && navigator.canShare({ files: arquivos })) {
+        await navigator.share({
+          files: arquivos,
+          title: "Registro de Atividades - RDO",
+          text: mensagemFinal
+        });
+        abrirPaginaGrupoWhatsapp(
+          linkGrupo,
+          "Fotos e texto compartilhados! Se quiser abrir ou confirmar o grupo da Elétrica diretamente, use o botão abaixo:"
+        );
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        abrirPaginaGrupoWhatsapp(
+          linkGrupo,
+          "Compartilhamento cancelado. O texto continua copiado — toque abaixo para abrir o grupo da Elétrica e colar (Colar / Ctrl+V):"
+        );
+        return;
+      }
+    }
+  }
+
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share({
+        title: "Registro de Atividades - RDO",
+        text: mensagemFinal
+      });
+      abrirPaginaGrupoWhatsapp(
+        linkGrupo,
+        "Texto copiado! Caso queira abrir direto o grupo da Elétrica e colar (Colar / Ctrl+V), use o botão abaixo:"
+      );
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        abrirPaginaGrupoWhatsapp(
+          linkGrupo,
+          "Compartilhamento cancelado. A mensagem continua copiada — toque abaixo para abrir o grupo da Elétrica e colar (Colar / Ctrl+V):"
+        );
+        return;
+      }
+    }
+  }
+
+  abrirPaginaGrupoWhatsapp(
+    linkGrupo,
+    "A mensagem foi copiada para a área de transferência. Abra o grupo da Elétrica abaixo e cole (Colar / Ctrl+V) para enviar:"
+  );
+}
+
+function novoRegistro() {
+  location.reload();
+}
+
+document.addEventListener("DOMContentLoaded", iniciar);
+</script>
+
+</body>
+</html>
