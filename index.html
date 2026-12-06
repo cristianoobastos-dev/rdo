@@ -2,745 +2,486 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Registro de Atividades — RDO Elétrica</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RDO - Elétrica</title>
 <style>
   :root {
-    --bg: #eef2f7;
-    --surface: #ffffff;
-    --surface-alt: #f8fafc;
-    --primary: #0f172a;
-    --accent: #1d4ed8;
-    --accent-hover: #1e40af;
-    --accent-soft: #eff6ff;
-    --success: #15803d;
-    --success-soft: #f0fdf4;
-    --warning: #b45309;
-    --danger: #b91c1c;
-    --danger-soft: #fef2f2;
-    --purple: #6d28d9;
-    --wpp: #16a34a;
-    --text: #1e293b;
-    --text-muted: #64748b;
-    --border: #dbe3ee;
-    --radius: 14px;
-    --shadow: 0 6px 22px -4px rgba(15, 23, 42, 0.08);
+    --bg: #eef2f6;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --border: #cbd5e1;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --input-bg: #f8fafc;
+    --surface-2: #f1f5f9;
   }
 
   * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
 
   body {
+    margin: 0;
     background: var(--bg);
     color: var(--text);
-    padding-bottom: 96px;
-    -webkit-font-smoothing: antialiased;
+    padding: 0 0 40px 0;
   }
 
-  /* Top App Bar */
-  .topbar {
-    background: linear-gradient(135deg, #0b132b 0%, #172554 52%, #1d4ed8 100%);
+  /* Vinheta de abertura (Splash Screen - Força Sul Consórcio) */
+  .splash-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 65%, #090d16 100%);
     color: #ffffff;
-    padding: 20px 18px 30px;
-    border-radius: 0 0 24px 24px;
-    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18);
-    margin-bottom: -14px;
+    transition: opacity 0.55s ease, visibility 0.55s ease, transform 0.55s ease;
+  }
+
+  .splash-screen.ocultar {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.04);
+    pointer-events: none;
+  }
+
+  .splash-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 340px;
+    width: 100%;
+    animation: splashEntrada 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes splashEntrada {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .splash-emblema {
+    width: 156px;
+    height: 156px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    box-shadow:
+      0 0 0 6px rgba(59, 130, 246, 0.25),
+      0 20px 40px rgba(0, 0, 0, 0.45);
+    margin-bottom: 18px;
+    animation: pulsoLogo 2.2s ease-in-out infinite;
+    overflow: hidden;
+  }
+
+  @keyframes pulsoLogo {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow:
+        0 0 0 6px rgba(59, 130, 246, 0.25),
+        0 20px 40px rgba(0, 0, 0, 0.45);
+    }
+    50% {
+      transform: scale(1.03);
+      box-shadow:
+        0 0 0 11px rgba(59, 130, 246, 0.38),
+        0 24px 48px rgba(0, 0, 0, 0.55);
+    }
+  }
+
+  .splash-logo-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .splash-marca {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    line-height: 1.15;
+    margin: 0;
+    color: #ffffff;
+  }
+
+  .splash-subtitulo {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #cbd5e1;
+    letter-spacing: 0.3px;
+  }
+
+  .splash-barra-wrap {
+    width: 100%;
+    max-width: 220px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+    margin-top: 22px;
+  }
+
+  .splash-barra-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #38bdf8, #fb923c, #22c55e);
+    transition: width 1.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .splash-status {
+    margin-top: 10px;
+    font-size: 11px;
+    color: #94a3b8;
+  }
+
+  .topbar {
+    background: #0f172a;
+    color: #fff;
+    padding: 14px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   }
 
   .topbar-inner {
-    max-width: 640px;
+    max-width: 560px;
     margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
   }
 
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .brand-text h1 {
-    font-size: 19px;
+  .topbar h1 {
+    font-size: 18px;
+    margin: 0;
     font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #ffffff;
+    letter-spacing: 0.3px;
   }
 
-  .brand-text p {
-    font-size: 12px;
-    color: #cbd5e1;
+  .topbar-sub {
+    font-size: 11px;
+    color: #94a3b8;
     margin-top: 2px;
   }
 
-  .btn-admin-top {
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    padding: 9px 14px;
-    border-radius: 10px;
-    font-size: 13px;
+  .topbar-acoes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .btn-admin {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     width: auto;
     margin: 0;
-    backdrop-filter: blur(4px);
-    transition: background 0.2s;
+    white-space: nowrap;
   }
 
-  .btn-admin-top:hover {
-    background: rgba(255, 255, 255, 0.24);
+  .btn-admin:hover {
+    background: #334155;
   }
 
-  /* Container */
+  .btn-programador {
+    background: #1d4ed8;
+    color: #ffffff;
+    border: 1px solid #3b82f6;
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    width: auto;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .btn-programador:hover {
+    background: #1e40af;
+  }
+
   .container {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 0 14px;
+    max-width: 560px;
+    margin: 14px auto 0 auto;
+    padding: 0 12px;
   }
 
-  .banner-info {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    padding: 13px 16px;
-    border-radius: 12px;
-    font-size: 13.5px;
-    color: var(--text);
-    box-shadow: var(--shadow);
-    margin-bottom: 16px;
-    line-height: 1.45;
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 14px;
   }
 
-  /* Cards */
-  .section-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
-    margin-bottom: 16px;
-    box-shadow: var(--shadow);
-  }
-
-  .section-header {
+  .card-titulo {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    color: #0f172a;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 16px;
-    padding-bottom: 11px;
-    border-bottom: 1px solid var(--border);
+    gap: 8px;
   }
 
-  .section-title-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .step-badge {
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-weight: 700;
-    font-size: 12px;
-    padding: 4px 10px;
-    border-radius: 20px;
-  }
-
-  .area-badge {
-    background: var(--accent);
-    color: #ffffff;
-    font-weight: 700;
-    font-size: 11.5px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    letter-spacing: 0.02em;
-  }
-
-  .section-header h2 {
-    font-size: 15.5px;
-    font-weight: 700;
-    color: var(--primary);
-  }
-
-  /* Form Elements */
-  .field {
-    margin-bottom: 15px;
-  }
-
-  .field:last-child {
-    margin-bottom: 0;
-  }
-
-  .field label {
+  label {
     display: block;
-    font-size: 13.5px;
     font-weight: 600;
-    color: var(--text);
-    margin-bottom: 6px;
+    margin-top: 13px;
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #1e293b;
   }
 
-  .req {
+  label:first-child {
+    margin-top: 0;
+  }
+
+  .obrigatorio {
     color: var(--danger);
+    font-weight: 700;
   }
 
-  input[type="text"],
-  input[type="date"],
-  input[type="password"],
-  textarea,
-  select {
+  input, select, textarea {
     width: 100%;
-    padding: 11px 13px;
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    font-size: 14.5px;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 15px;
+    background: var(--input-bg);
     color: var(--text);
-    background: var(--surface-alt);
-    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    transition: border-color 0.15s, box-shadow 0.15s;
   }
 
-  input:focus,
-  textarea:focus,
-  select:focus {
+  input:focus, select:focus, textarea:focus {
     outline: none;
-    border-color: var(--accent);
-    background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    background: #fff;
   }
 
   textarea {
     min-height: 92px;
     resize: vertical;
-    line-height: 1.45;
   }
 
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  @media (max-width: 480px) {
-    .grid-2 {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* Multi-select Equipe */
-  .toolbar-equipe {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 10px;
-  }
-
-  .busca-equipe {
-    margin-bottom: 10px;
-  }
-
-  .lista-selecao-multipla {
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    background: var(--surface);
-    max-height: 220px;
-    overflow-y: auto;
-    margin-bottom: 10px;
-  }
-
-  .item-opcao {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--border);
-    cursor: pointer;
-    font-size: 14px;
-    transition: background 0.15s;
-  }
-
-  .item-opcao:last-child {
-    border-bottom: none;
-  }
-
-  .item-opcao:hover {
-    background: var(--surface-alt);
-  }
-
-  .item-opcao.selecionado {
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-weight: 600;
-  }
-
-  .item-opcao input {
-    width: 17px;
-    height: 17px;
-    accent-color: var(--accent);
-  }
-
-  .selecionados {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 12px 0;
-    min-height: 36px;
-  }
-
-  .selecionado-item {
-    background: var(--accent-soft);
-    color: var(--accent);
-    border: 1px solid #bfdbfe;
-    padding: 6px 10px 6px 12px;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 600;
-  }
-
-  .selecionado-item .remover {
-    background: var(--accent);
-    color: #ffffff;
-    border: none;
-    border-radius: 50%;
-    width: 20px;
-    height: 20px;
-    font-size: 14px;
-    line-height: 1;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    margin: 0;
-  }
-
-  /* Fotos */
-  .upload-zone {
-    border: 2px dashed #93c5fd;
-    background: var(--accent-soft);
-    border-radius: 12px;
-    padding: 16px;
-    text-align: center;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-
-  .upload-zone:hover {
-    background: #dbeafe;
-  }
-
-  .upload-zone p {
-    color: var(--accent);
-    font-weight: 600;
-    font-size: 14px;
-  }
-
-  .upload-zone span {
-    display: block;
+  .hint {
     font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 4px;
+    color: var(--muted);
+    margin-top: 5px;
   }
 
-  .preview-fotos {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-    gap: 12px;
-    margin-top: 14px;
-  }
-
-  .foto-card {
-    position: relative;
-    background: var(--surface-alt);
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 6px;
-  }
-
-  .foto-thumb-wrap {
-    position: relative;
-    width: 100%;
-    height: 95px;
-  }
-
-  .foto-thumb-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 8px;
-    display: block;
-  }
-
-  .foto-thumb-wrap .remover {
-    position: absolute;
-    top: -6px;
-    right: -6px;
-    background: var(--danger);
-    color: #ffffff;
-    border: none;
-    border-radius: 50%;
-    width: 24px;
-    height: 24px;
-    font-size: 15px;
-    cursor: pointer;
+  .btn-group {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    margin: 0;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
   }
 
-  /* Botões */
   button {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 10px;
     border: none;
     border-radius: 10px;
-    font-weight: 600;
+    font-size: 15px;
+    font-weight: 700;
     cursor: pointer;
-    transition: transform 0.15s, opacity 0.2s, background 0.2s;
+    transition: opacity 0.15s, transform 0.05s, background 0.15s;
   }
 
   button:active {
-    transform: scale(0.98);
+    transform: scale(0.99);
   }
 
   .btn-primary {
-    width: 100%;
-    padding: 15px;
-    background: var(--accent);
-    color: #ffffff;
-    font-size: 16px;
-    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.28);
+    background: var(--primary);
+    color: #fff;
   }
 
   .btn-primary:hover {
-    background: var(--accent-hover);
+    background: var(--primary-hover);
   }
 
-  .btn-sm {
-    padding: 9px 14px;
-    font-size: 13.5px;
+  .btn-secondary {
+    background: #e2e8f0;
+    color: #0f172a;
+    margin-top: 0;
+    padding: 8px 12px;
+    font-size: 13px;
     width: auto;
+    flex: 1;
   }
 
-  .btn-outline {
-    background: var(--surface);
-    color: var(--text);
-    border: 1.5px solid var(--border);
-  }
-
-  .btn-outline:hover {
-    background: var(--surface-alt);
-  }
-
-  .btn-soft-blue {
-    background: var(--accent-soft);
-    color: var(--accent);
-    border: 1px solid #bfdbfe;
+  .btn-secondary:hover {
+    background: #cbd5e1;
   }
 
   .btn-success {
     background: var(--success);
+    color: #fff;
+  }
+
+  .btn-success:hover {
+    background: #15803d;
+  }
+
+  .btn-wpp-grupo {
+    background: #128c7e;
+    color: #fff;
+  }
+
+  .btn-wpp-grupo:hover {
+    background: #0f766a;
+  }
+
+  .btn-limpar {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .btn-limpar:hover {
+    background: #e2e8f0;
+  }
+
+  .btn-mini {
+    width: auto;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 7px;
+  }
+
+  .btn-danger-mini {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+  }
+
+  .btn-danger-mini:hover {
+    background: #fecaca;
+  }
+
+  .btn-baixa-mini {
+    background: #16a34a;
     color: #ffffff;
   }
 
-  .btn-wpp {
-    background: var(--wpp);
+  .btn-baixa-mini:hover {
+    background: #15803d;
+  }
+
+  .btn-wpp-mini {
+    background: #16a34a;
     color: #ffffff;
   }
 
-  .btn-warning {
-    background: var(--warning);
-    color: #ffffff;
+  .btn-wpp-mini:hover {
+    background: #15803d;
   }
 
-  .btn-danger {
-    background: var(--danger);
-    color: #ffffff;
-  }
-
-  .btn-purple {
-    background: var(--purple);
-    color: #ffffff;
-  }
-
-  /* Preview & Ações Finais */
-  .previa-box {
-    display: none;
-    margin-top: 18px;
-    background: #0f172a;
-    color: #f8fafc;
-    padding: 16px;
-    border-radius: 12px;
-    font-size: 13px;
-    line-height: 1.65;
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-
-  .previa-label {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #94a3b8;
-    margin-bottom: 8px;
-    display: block;
-    font-weight: 700;
-  }
-
-  .acoes-finais {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-top: 14px;
-  }
-
-  .acoes-finais button {
-    padding: 13px 10px;
-    font-size: 13.5px;
-    width: 100%;
-  }
-
-  .lembrete-wpp {
-    display: none;
-    margin-top: 12px;
-    padding: 11px 13px;
-    border-radius: 10px;
-    background: #fffbeb;
-    border: 1px solid #fde68a;
-    color: #92400e;
-    font-size: 12.5px;
-    line-height: 1.5;
-  }
-
-  .link-grupo-box {
-    display: none;
-    margin-top: 12px;
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: #f0fdf4;
-    border: 1px solid #86efac;
-    color: #14532d;
-    font-size: 13px;
-    line-height: 1.5;
-  }
-
-  .link-grupo-box a {
-    display: inline-block;
+  .selecionados-box {
     margin-top: 8px;
-    padding: 9px 14px;
-    border-radius: 8px;
-    background: var(--wpp);
-    color: #ffffff;
-    font-weight: 700;
-    text-decoration: none;
-    font-size: 13px;
-  }
-
-  .link-grupo-box a:hover {
-    filter: brightness(0.95);
-  }
-
-  .notificacao-numero-box {
-    display: none;
-    margin-top: 12px;
-    padding: 12px 14px;
-    border-radius: 10px;
+    padding: 10px 12px;
+    border-radius: 9px;
     background: #eff6ff;
-    border: 1px solid #93c5fd;
-    color: #1e3a8a;
-    font-size: 13px;
-    line-height: 1.5;
-  }
-
-  .notificacao-numero-box a {
-    display: inline-block;
-    margin-top: 8px;
-    padding: 9px 14px;
-    border-radius: 8px;
-    background: var(--accent);
-    color: #ffffff;
-    font-weight: 700;
-    text-decoration: none;
-    font-size: 13px;
-  }
-
-  .notificacao-numero-box a:hover {
-    background: var(--accent-hover);
-  }
-
-  @media (max-width: 500px) {
-    .acoes-finais {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* Alertas */
-  .alert {
-    padding: 12px 14px;
-    border-radius: 10px;
-    font-size: 13.5px;
-    font-weight: 600;
-    margin-top: 12px;
-    display: none;
-  }
-
-  .alert-success {
-    background: var(--success-soft);
-    color: #166534;
-    border: 1px solid #bbf7d0;
-  }
-
-  .alert-info {
-    background: var(--accent-soft);
-    color: #1e40af;
     border: 1px solid #bfdbfe;
-  }
-
-  .alert-error {
-    background: var(--danger-soft);
-    color: #991b1b;
-    border: 1px solid #fecaca;
-  }
-
-  /* Admin */
-  .painel-senha,
-  .painel-admin {
-    display: none;
-    background: var(--surface);
-    border: 1.5px solid #ddd6fe;
-    border-radius: var(--radius);
-    padding: 20px;
-    margin-top: 18px;
-    box-shadow: var(--shadow);
-  }
-
-  .painel-admin h3 {
-    color: var(--purple);
-    font-size: 17px;
-    margin-bottom: 14px;
-  }
-
-  .tabs-admin {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 6px;
-    margin-bottom: 16px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .aba-btn {
-    background: var(--surface-alt);
-    color: var(--text-muted);
-    padding: 8px 13px;
     font-size: 13px;
-    border-radius: 8px;
-    white-space: nowrap;
+    color: #1e3a8a;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
-  .aba-btn.ativa {
-    background: var(--purple);
-    color: #ffffff;
+  .chip-nome {
+    background: #1d4ed8;
+    color: #fff;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
   }
 
-  .aba-conteudo {
-    display: none;
-  }
-
-  .aba-conteudo.ativa {
-    display: block;
-  }
-
-  .aba-conteudo h4 {
-    color: var(--primary);
-    font-size: 14.5px;
-    margin-bottom: 10px;
-  }
-
-  .lista-nomes-admin {
-    background: var(--surface-alt);
+  .lista-nomes-box {
+    margin-top: 8px;
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 8px;
-    margin: 8px 0 12px;
+    background: #fff;
     max-height: 220px;
     overflow-y: auto;
+    padding: 6px;
   }
 
-  .nome-item-admin {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 10px;
-    border-bottom: 1px solid var(--border);
-    font-size: 14px;
-  }
-
-  .nome-item-admin:last-child {
-    border-bottom: none;
-  }
-
-  .add-row {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-
-  .aviso-pequeno {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    margin: 6px 0 12px;
-    line-height: 1.4;
-  }
-
-  /* Programação de Atividades */
-  .prog-card {
-    background: var(--surface);
-    border: 1.5px solid #bfdbfe;
-    border-left: 5px solid var(--accent);
-    border-radius: var(--radius);
-    padding: 18px;
-    margin-bottom: 16px;
-    box-shadow: var(--shadow);
-  }
-
-  .prog-header {
+  .item-nome {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 10px;
-    margin-bottom: 12px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    user-select: none;
+    margin: 0;
+    font-weight: 500;
   }
 
-  .prog-header h2 {
-    font-size: 15.5px;
-    font-weight: 700;
-    color: var(--primary);
+  .item-nome:hover {
+    background: #f1f5f9;
   }
 
-  .prog-count {
-    background: var(--accent);
-    color: #ffffff;
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 999px;
+  .item-nome input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
   }
 
+  /* Atividades Programadas na tela inicial */
   .prog-item {
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
+    border: 1px solid #dbeafe;
+    background: #f8fafc;
     border-radius: 10px;
-    padding: 12px 14px;
+    padding: 11px 12px;
     margin-bottom: 10px;
   }
 
@@ -748,660 +489,670 @@
     margin-bottom: 0;
   }
 
-  .prog-item-topo {
+  .prog-topo {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-start;
     gap: 8px;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
 
   .prog-local {
     font-weight: 700;
     font-size: 14px;
-    color: var(--primary);
+    color: #0f172a;
   }
 
-  .prog-data {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 2px 8px;
-    border-radius: 6px;
+  .prog-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #92400e;
     white-space: nowrap;
   }
 
-  .prog-desc {
-    font-size: 13.5px;
-    color: var(--text);
-    line-height: 1.45;
-    margin-bottom: 8px;
-    white-space: pre-wrap;
+  .prog-badge.baixada {
+    background: #dcfce7;
+    color: #166534;
   }
 
-  .prog-equipe {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    margin-bottom: 10px;
+  .prog-desc {
+    font-size: 13px;
+    color: #334155;
+    margin-bottom: 5px;
+  }
+
+  .prog-meta {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 8px;
   }
 
   .prog-acoes {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
+    align-items: center;
   }
 
-  .banner-baixa-ativa {
-    display: none;
-    background: #fefce8;
-    border: 1px solid #fde047;
-    color: #854d0e;
-    padding: 10px 14px;
+  .caixa-prog-wpp {
+    margin-top: 12px;
+    padding: 12px;
     border-radius: 10px;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+  }
+
+  .caixa-prog-wpp-titulo {
     font-size: 13px;
-    margin-bottom: 14px;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+    font-weight: 700;
+    color: #166534;
+    margin-bottom: 6px;
   }
 
-  .rodape {
-    text-align: center;
-    margin-top: 28px;
-    color: var(--text-muted);
+  .caixa-prog-wpp-texto {
+    white-space: pre-wrap;
     font-size: 12.5px;
-  }
-
-  /* Vinheta / Splash Screen de Abertura */
-  .splash-screen {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 65%, #070b14 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    color: #ffffff;
-    transition: opacity 0.6s ease, visibility 0.6s ease;
-  }
-
-  .splash-screen.oculta {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  .splash-logo-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    animation: splashPulseIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  .splash-emblema {
-    width: 148px;
-    height: 148px;
-    border-radius: 50%;
+    line-height: 1.45;
+    color: #0f172a;
     background: #ffffff;
-    border: 3px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), 0 0 36px rgba(59, 130, 246, 0.35);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    padding: 6px;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 10px;
+    max-height: 190px;
+    overflow-y: auto;
   }
 
-  .splash-emblema img,
-  .splash-emblema svg {
+  .preview-fotos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .foto-thumb {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    aspect-ratio: 1 / 1;
+    background: #f1f5f9;
+  }
+
+  .foto-thumb img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    border-radius: 50%;
+    object-fit: cover;
     display: block;
   }
 
-  .splash-titulo {
-    font-size: 26px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    background: linear-gradient(90deg, #ffffff 0%, #93c5fd 50%, #facc15 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .splash-subtitulo {
+  .foto-remover {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.78);
+    color: #fff;
     font-size: 13px;
-    color: #cbd5e1;
-    letter-spacing: 0.04em;
+    line-height: 24px;
     text-align: center;
   }
 
-  .splash-barra-box {
-    width: 220px;
-    height: 5px;
-    background: rgba(255, 255, 255, 0.14);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-top: 22px;
+  .resultado-box {
+    margin-top: 16px;
+    padding: 13px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    white-space: pre-wrap;
+    font-size: 14px;
+    line-height: 1.45;
+    display: none;
   }
 
-  .splash-barra-progresso {
-    height: 100%;
-    width: 0%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #3b82f6, #facc15);
-    animation: splashCarregar 2.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-
-  .splash-status {
+  .status-msg {
     margin-top: 10px;
-    font-size: 11.5px;
-    color: #94a3b8;
-    letter-spacing: 0.03em;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    min-height: 18px;
   }
 
-  @keyframes splashPulseIn {
-    0% {
-      opacity: 0;
-      transform: translateY(16px) scale(0.92);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+  .aviso-envio-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    font-size: 13px;
+    color: #14532d;
+    display: none;
   }
 
-  @keyframes splashCarregar {
-    0% { width: 0%; }
-    45% { width: 62%; }
-    85% { width: 90%; }
-    100% { width: 100%; }
+  .aviso-envio-box a {
+    color: #15803d;
+    font-weight: 700;
+    word-break: break-all;
+  }
+
+  .link-grupo-topo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d4ed8;
+    text-decoration: none;
+  }
+
+  .link-grupo-topo:hover {
+    text-decoration: underline;
+  }
+
+  /* Modal / Painel Admin & Programador */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 50;
+  }
+
+  .modal-backdrop.aberto {
+    display: flex;
+  }
+
+  .modal-card {
+    background: #fff;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .modal-header h2 {
+    margin: 0;
+    font-size: 17px;
+  }
+
+  .btn-fechar {
+    width: auto;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 13px;
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+
+  .abas-admin {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .aba-btn {
+    flex: 1;
+    margin: 0;
+    padding: 9px 8px;
+    font-size: 12.5px;
+    border-radius: 8px;
+    background: #e2e8f0;
+    color: #334155;
+    min-width: 100px;
+  }
+
+  .aba-btn.ativa {
+    background: #1d4ed8;
+    color: #fff;
+  }
+
+  .linha-add {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .linha-add input {
+    flex: 1;
+  }
+
+  .linha-add button {
+    width: auto;
+    margin: 0;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .lista-gerenciar {
+    margin-top: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    max-height: 240px;
+    overflow-y: auto;
+  }
+
+  .linha-gerenciar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+    gap: 8px;
+  }
+
+  .linha-gerenciar:last-child {
+    border-bottom: none;
+  }
+
+  .erro-senha {
+    color: var(--danger);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 8px;
+    display: none;
+  }
+
+  .campo-grupo-config {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    background: #f8fafc;
+  }
+
+  .campo-grupo-config-titulo {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+
+  .campo-grupo-config input {
+    margin-top: 4px;
+    font-size: 14px;
+    padding: 9px 10px;
   }
 </style>
 </head>
 <body>
 
-<!-- Vinheta de Carregamento do Sistema -->
-<div class="splash-screen" id="splashScreen" aria-label="Carregando sistema">
-  <div class="splash-logo-wrap">
+<!-- Vinheta de abertura (Splash Screen - Força Sul Consórcio) -->
+<div class="splash-screen" id="splashScreen" aria-hidden="true">
+  <div class="splash-card">
     <div class="splash-emblema">
-      <img src="logo-forca-sul.jpg" alt="Logo Força Sul Consórcio" onerror="this.style.display='none'; document.getElementById('logoForcaSulFallback').style.display='block';">
-      <svg id="logoForcaSulFallback" style="display:none;" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="120" cy="120" r="115" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
-        <!-- Seta Verde (fundo) -->
-        <polygon points="118,36 168,72 118,108 118,93 147,72 118,51" fill="#22a559"/>
-        <!-- Seta Laranja (meio) -->
-        <polygon points="103,36 153,72 103,108 103,93 132,72 103,51" fill="#f58233"/>
-        <!-- Triângulo Azul Claro (frente) -->
-        <polygon points="88,36 138,72 88,108" fill="#3da5d9"/>
-        <!-- Texto FORÇA SUL -->
-        <text x="120" y="138" text-anchor="middle" fill="#0d5cab" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="25" letter-spacing="0.5">FORÇA SUL</text>
-        <!-- Texto Consórcio -->
-        <text x="52" y="160" text-anchor="start" fill="#0d5cab" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="16">Consórcio</text>
+      <img
+        src="logo-forca-sul.jpg"
+        alt="Logo Força Sul Consórcio"
+        class="splash-logo-img"
+        onerror="this.style.display='none'; document.getElementById('splashFallbackSvg').style.display='block';"
+      >
+      <svg id="splashFallbackSvg" viewBox="0 0 220 220" width="140" height="140" style="display:none;" role="img" aria-label="Força Sul Consórcio">
+        <circle cx="110" cy="110" r="105" fill="#ffffff" stroke="#334155" stroke-width="2" />
+        <polygon points="82,36 130,68 82,100" fill="#38bdf8" />
+        <polygon points="94,36 142,68 94,100" fill="#fb923c" />
+        <polygon points="106,36 154,68 106,100" fill="#22c55e" />
+        <text x="110" y="132" text-anchor="middle" fill="#1d4ed8" font-size="23" font-weight="900" letter-spacing="0.5">FORÇA SUL</text>
+        <text x="72" y="152" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="500">Consórcio</text>
       </svg>
     </div>
-    <div class="splash-titulo">Força Sul Consórcio</div>
-    <div class="splash-subtitulo">Sistema de Registro de Atividades — RDO Elétrica</div>
+    <h2 class="splash-marca">FORÇA SUL</h2>
+    <div class="splash-subtitulo">Consórcio • RDO Elétrica</div>
+    <div class="splash-barra-wrap">
+      <div class="splash-barra-fill" id="splashBarraFill"></div>
+    </div>
+    <div class="splash-status" id="splashStatus">Carregando sistema e equipe...</div>
   </div>
-  <div class="splash-barra-box">
-    <div class="splash-barra-progresso"></div>
-  </div>
-  <div class="splash-status" id="splashStatus">Inicializando sistema...</div>
 </div>
 
-<header class="topbar">
+<div class="topbar">
   <div class="topbar-inner">
-    <div class="brand">
-      <div class="brand-text">
-        <h1>Registro de Atividades — RDO</h1>
-        <p>Força Sul Consórcio • Elétrica</p>
-      </div>
+    <div>
+      <h1>RDO - Elétrica</h1>
+      <div class="topbar-sub">Relatório Diário de Obra</div>
     </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button type="button" class="btn-admin-top" onclick="abrirSenha('programador')">Programador</button>
-      <button type="button" class="btn-admin-top" onclick="abrirSenha('admin')">Admin</button>
+    <div class="topbar-acoes">
+      <button type="button" class="btn-programador" onclick="abrirModalAcesso('programador')">Programador</button>
+      <button type="button" class="btn-admin" onclick="abrirModalAcesso('admin')">Admin</button>
     </div>
   </div>
-</header>
+</div>
 
-<main class="container">
-  <div class="banner-info" id="avisoPrincipal">
-    Preencha os campos obrigatórios abaixo para registrar e enviar o RDO da equipe de Elétrica.
+<div class="container">
+  <!-- Atividades Programadas do Dia -->
+  <div class="card" id="cardAtividadesProgramadas">
+    <div class="card-titulo">
+      <span>Atividades Programadas do Dia</span>
+      <span id="contadorProgramadas" class="hint" style="margin:0;">0 pendentes</span>
+    </div>
+    <div id="listaAtividadesProgramadas">
+      <div class="hint">Nenhuma atividade programada no momento.</div>
+    </div>
   </div>
 
-  <!-- Atividades Programadas Pendentes -->
-  <section class="prog-card" id="secaoProgramadas" style="display:none;">
-    <div class="prog-header">
-      <h2>Atividades Programadas do Dia</h2>
-      <span class="prog-count" id="contadorProgramadas">0</span>
-    </div>
-    <div id="listaProgramadasTela"></div>
-  </section>
+  <!-- Formulário Principal de RDO -->
+  <div class="card">
+    <form id="formRdo" onsubmit="event.preventDefault(); gerarResumo();">
+      <label for="local">Local <span class="obrigatorio">*</span></label>
+      <input type="text" id="local" placeholder="Ex: Subestação 01 / Prédio Administrativo" required>
 
-  <!-- Banner de Baixa Ativa -->
-  <div class="banner-baixa-ativa" id="bannerBaixaAtiva">
-    <span id="textoBaixaAtiva">Dando baixa em atividade programada</span>
-    <button type="button" class="btn-sm btn-outline" onclick="cancelarBaixaProgramada()">Cancelar Baixa</button>
+      <label for="dataAtividade">Data da atividade <span class="obrigatorio">*</span></label>
+      <input type="date" id="dataAtividade" required>
+
+      <label for="responsavel">Responsável pelo preenchimento <span class="obrigatorio">*</span></label>
+      <input type="text" id="responsavel" placeholder="Seu nome completo" required>
+
+      <label>Participantes / Equipe <span class="obrigatorio">*</span></label>
+      <input type="text" id="buscaParticipante" placeholder="Buscar colaborador..." oninput="renderizarListaNomes()">
+      <div class="btn-group">
+        <button type="button" class="btn-secondary" onclick="selecionarTodosFiltrados(true)">Marcar visíveis</button>
+        <button type="button" class="btn-secondary" onclick="selecionarTodosFiltrados(false)">Limpar marcação</button>
+      </div>
+      <div class="selecionados-box" id="selecionadosBox">Nenhum participante selecionado.</div>
+      <div class="lista-nomes-box" id="listaNomesBox"></div>
+
+      <label for="desc">Descrição da atividade <span class="obrigatorio">*</span></label>
+      <textarea id="desc" placeholder="Descreva os serviços executados, medições, testes, materiais..." required></textarea>
+
+      <label for="status">Status <span class="obrigatorio">*</span></label>
+      <select id="status" required>
+        <option value="Concluída">Concluída</option>
+        <option value="Em andamento">Em andamento</option>
+        <option value="Pendente / Aguardando">Pendente / Aguardando</option>
+      </select>
+
+      <label for="obs">Observações (opcional)</label>
+      <textarea id="obs" placeholder="Pendências, intercorrências, falta de material, condições climáticas..."></textarea>
+
+      <label for="fotos">Fotos da atividade (opcional)</label>
+      <input type="file" id="fotos" accept="image/*" multiple onchange="processarFotos(event)">
+      <div class="hint">Você pode selecionar uma ou várias fotos.</div>
+      <div class="preview-fotos" id="previewFotos"></div>
+
+      <button type="submit" class="btn-primary">Gerar Resumo do RDO</button>
+      <button type="button" class="btn-success" onclick="enviarWhatsApp()">Enviar no WhatsApp</button>
+      <button type="button" class="btn-limpar" onclick="limparFormulario()">Limpar Campos</button>
+
+      <a id="linkGrupoDireto" class="link-grupo-topo" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+        Abrir grupo da Elétrica no WhatsApp
+      </a>
+
+      <div class="status-msg" id="statusMsg"></div>
+      <div class="aviso-envio-box" id="avisoEnvioBox"></div>
+      <div class="resultado-box" id="resultado"></div>
+    </form>
   </div>
+</div>
 
-  <!-- Etapa 1: Identificação -->
-  <section class="section-card">
-    <div class="section-header">
-      <div class="section-title-group">
-        <span class="step-badge">1</span>
-        <h2>Identificação & Local</h2>
+<!-- Modal Programador / Admin -->
+<div class="modal-backdrop" id="modalAdmin" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="tituloModal">Acesso Restrito</h2>
+      <button type="button" class="btn-fechar" onclick="fecharModalAdmin()">Fechar</button>
+    </div>
+
+    <div id="areaLoginAdmin">
+      <label for="senhaAdmin">Digite a senha de acesso</label>
+      <input type="password" id="senhaAdmin" placeholder="Senha" onkeydown="if(event.key==='Enter') validarSenhaAdmin();">
+      <div class="erro-senha" id="erroSenha">Senha incorreta. Tente novamente.</div>
+      <button type="button" class="btn-primary" onclick="validarSenhaAdmin()">Entrar</button>
+    </div>
+
+    <div id="painelAdmin" style="display:none;">
+      <div class="abas-admin">
+        <button type="button" class="aba-btn ativa" id="abaProgramador" onclick="trocarAbaAdmin('programador')">Programar Atividades</button>
+        <button type="button" class="aba-btn" id="abaEquipe" onclick="trocarAbaAdmin('equipe')">Equipe Elétrica</button>
+        <button type="button" class="aba-btn" id="abaGrupo" onclick="trocarAbaAdmin('grupo')">Grupo WhatsApp</button>
       </div>
-      <span class="area-badge">Elétrica</span>
-    </div>
 
-    <div class="field">
-      <label for="quemEnvia">Responsável pelo Envio (Seu Nome) <span class="req">*</span></label>
-      <input type="text" id="quemEnvia" placeholder="Digite seu nome completo">
-    </div>
+      <!-- Aba 1: Programador de Atividades -->
+      <div id="conteudoAbaProgramador">
+        <label for="progData">Data da programação <span class="obrigatorio">*</span></label>
+        <input type="date" id="progData">
 
-    <div class="grid-2">
-      <div class="field">
-        <label for="local">Local / Subestação / Painel <span class="req">*</span></label>
-        <input type="text" id="local" placeholder="Ex: SE-01 / Painel CCM-02">
-      </div>
-      <div class="field">
-        <label for="dataAtividade">Data da Atividade <span class="req">*</span></label>
-        <input type="date" id="dataAtividade">
-      </div>
-    </div>
-  </section>
+        <label for="progLocal">Local <span class="obrigatorio">*</span></label>
+        <input type="text" id="progLocal" placeholder="Ex: Sala Elétrica Retomada">
 
-  <!-- Etapa 2: Equipe -->
-  <section class="section-card">
-    <div class="section-header">
-      <div class="section-title-group">
-        <span class="step-badge">2</span>
-        <h2>Equipe Participante</h2>
-      </div>
-    </div>
+        <label for="progDesc">O que tem a ser feito <span class="obrigatorio">*</span></label>
+        <textarea id="progDesc" placeholder="Ex: Lançamento de Cabos" style="min-height:72px;"></textarea>
 
-    <div class="toolbar-equipe">
-      <button type="button" class="btn-sm btn-soft-blue" onclick="alternarLista()">
-        Selecionar Colaboradores <span id="seta">▼</span>
-      </button>
-      <button type="button" class="btn-sm btn-success" id="btnConfirmarLista" style="display:none;" onclick="confirmarSelecao()">
-        Confirmar Seleção
-      </button>
-      <button type="button" class="btn-sm btn-outline" onclick="limparSelecao()">Limpar</button>
-    </div>
+        <label>Selecionar equipe escalada <span class="obrigatorio">*</span></label>
+        <div class="lista-nomes-box" id="listaProgramadorEquipeBox" style="max-height:165px;"></div>
 
-    <div class="busca-equipe" id="filtroEquipeWrap" style="display:none;">
-      <input type="text" id="filtroEquipe" placeholder="Buscar colaborador..." oninput="renderizarListaNomes()">
-    </div>
+        <button type="button" class="btn-primary" onclick="lancarAtividadeProgramada()">Lançar Programação</button>
+        <button type="button" class="btn-wpp-grupo" onclick="enviarTodasProgramacoesWhatsApp()">Enviar Programação no WhatsApp</button>
+        <div class="status-msg" id="statusProgramadorMsg"></div>
 
-    <div class="lista-selecao-multipla" id="listaNomes" style="display:none;"></div>
-
-    <div class="selecionados" id="selecionados"></div>
-    <p class="aviso-pequeno" id="statusSincronizacaoEquipe">Sincronização na nuvem: verificando equipe...</p>
-  </section>
-
-  <!-- Etapa 3: Atividade & Status -->
-  <section class="section-card">
-    <div class="section-header">
-      <div class="section-title-group">
-        <span class="step-badge">3</span>
-        <h2>Descrição & Status</h2>
-      </div>
-    </div>
-
-    <div class="field">
-      <label for="desc">Descrição Detalhada da Atividade <span class="req">*</span></label>
-      <textarea id="desc" placeholder="Descreva os serviços executados, testes realizados, circuitos atendidos..."></textarea>
-    </div>
-
-    <div class="grid-2">
-      <div class="field">
-        <label for="status">Status da Atividade</label>
-        <select id="status">
-          <option value="Concluída">Concluída</option>
-          <option value="Em Andamento">Em Andamento</option>
-          <option value="Pendente / Aguardando Material">Pendente / Aguardando Material</option>
-          <option value="Paralisada">Paralisada</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="materiais">Pendências / Materiais Necessários</label>
-        <input type="text" id="materiais" placeholder="Opcional">
-      </div>
-    </div>
-
-    <div class="field">
-      <label for="obs">Observações Gerais</label>
-      <textarea id="obs" style="min-height:70px;" placeholder="Observações adicionais, segurança, intercorrências (opcional)"></textarea>
-    </div>
-  </section>
-
-  <!-- Etapa 4: Fotos -->
-  <section class="section-card">
-    <div class="section-header">
-      <div class="section-title-group">
-        <span class="step-badge">4</span>
-        <h2>Registro Fotográfico</h2>
-      </div>
-    </div>
-
-    <label class="upload-zone" for="inputFotos">
-      <p>+ Adicionar Fotos da Atividade</p>
-      <span>Toque para tirar foto ou escolher da galeria</span>
-      <input type="file" id="inputFotos" accept="image/*" multiple style="display:none;" onchange="processarFotos(this.files)">
-    </label>
-
-    <div class="preview-fotos" id="previewFotos"></div>
-  </section>
-
-  <!-- Ação Principal -->
-  <button type="button" class="btn-primary" onclick="montarMensagem()">Gerar Resumo do RDO</button>
-
-  <div class="alert alert-error" id="erroValidacao"></div>
-  <div class="alert alert-success" id="sucessoMsg">Resumo do RDO gerado com sucesso!</div>
-  <div class="alert alert-info" id="avisoCopiado">Mensagem copiada para a área de transferência!</div>
-
-  <!-- Prévia da Mensagem -->
-  <div class="previa-box" id="previa">
-    <span class="previa-label">Prévia da Mensagem do RDO</span>
-    <div id="textoMensagem"></div>
-  </div>
-
-  <div class="lembrete-wpp" id="lembreteWpp">
-    Ao clicar em <strong>Enviar no WhatsApp</strong>, o texto será copiado automaticamente e o grupo da Elétrica será aberto.
-  </div>
-
-  <div class="alert alert-info" id="avisoFallbackWpp"></div>
-
-  <div class="link-grupo-box" id="linkGrupoBox">
-    <div id="linkGrupoTexto"></div>
-    <a id="linkGrupoDireto" href="https://chat.whatsapp.com/E0NTlX2jqwa6BAOnYFiWFi?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">
-      Abrir Grupo no WhatsApp
-    </a>
-  </div>
-
-  <div class="notificacao-numero-box" id="notificacaoNumeroBox">
-    <div id="notificacaoNumeroTexto"></div>
-    <a id="linkNotificacaoNumero" href="#" target="_blank" rel="noopener noreferrer">
-      Enviar Confirmação no WhatsApp
-    </a>
-  </div>
-
-  <div class="acoes-finais" id="acoesFinais" style="display:none;">
-    <button type="button" class="btn-wpp" onclick="abrirWpp()">Enviar no WhatsApp</button>
-    <button type="button" class="btn-outline" onclick="copiarMensagem()">Copiar Texto</button>
-    <button type="button" class="btn-soft-blue" id="btnBaixarFotos" style="display:none;" onclick="baixarFotos()">Baixar Fotos</button>
-    <button type="button" class="btn-warning" onclick="novoRegistro()">Novo Registro</button>
-  </div>
-
-  <!-- Painel de Senha -->
-  <section class="painel-senha" id="painelSenha">
-    <h3 style="margin-bottom:10px; color:var(--primary);" id="labelSenhaAcesso">Senha de Administrador</h3>
-    <div class="add-row">
-      <input type="password" id="senhaAdmin" placeholder="Digite a senha" onkeydown="if(event.key==='Enter') verificarSenha()">
-      <button type="button" class="btn-sm btn-purple" onclick="verificarSenha()">Entrar</button>
-      <button type="button" class="btn-sm btn-outline" onclick="fecharSenha()">Fechar</button>
-    </div>
-    <div class="alert alert-error" id="erroSenha">Senha incorreta.</div>
-  </section>
-
-  <!-- Painel Admin / Programador -->
-  <section class="painel-admin" id="painelAdmin">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <h3 style="margin:0;">Painel de Gestão & Programação</h3>
-      <button type="button" class="btn-sm btn-outline" onclick="fecharAdmin()">Fechar</button>
-    </div>
-
-    <div class="tabs-admin">
-      <button type="button" class="aba-btn ativa" onclick="trocarAba(0)">Programar Atividades</button>
-      <button type="button" class="aba-btn" onclick="trocarAba(1)">Equipe Elétrica</button>
-      <button type="button" class="aba-btn" onclick="trocarAba(2)">Grupo WhatsApp</button>
-    </div>
-
-    <!-- Aba 0: Programar Atividades -->
-    <div class="aba-conteudo ativa">
-      <h4>Nova Programação de Atividade</h4>
-      <div class="grid-2" style="margin-bottom:10px;">
-        <div class="field" style="margin:0;">
-          <label for="progLocal">Local / Subestação</label>
-          <input type="text" id="progLocal" placeholder="Ex: SE-02 / Painel QGBT">
+        <div class="caixa-prog-wpp" id="caixaProgWpp" style="display:none;">
+          <div class="caixa-prog-wpp-titulo">Mensagem consolidada da programação (pronta para o WhatsApp):</div>
+          <div class="caixa-prog-wpp-texto" id="textoProgWpp"></div>
+          <div class="btn-group">
+            <button type="button" class="btn-secondary" onclick="copiarMensagemProgramacao()">Copiar Texto</button>
+            <button type="button" class="btn-wpp-mini btn-mini" style="padding:8px 12px; font-size:13px;" onclick="enviarTodasProgramacoesWhatsApp()">Enviar no WhatsApp</button>
+          </div>
         </div>
-        <div class="field" style="margin:0;">
-          <label for="progData">Data Programada</label>
-          <input type="date" id="progData">
-        </div>
-      </div>
-      <div class="field">
-        <label for="progDesc">O que deve ser feito</label>
-        <textarea id="progDesc" style="min-height:70px;" placeholder="Descreva a atividade programada para a equipe..."></textarea>
-      </div>
-      <div class="field">
-        <label>Colaboradores Escalados</label>
-        <div class="lista-selecao-multipla" id="listaEscaladosProg" style="max-height:170px;"></div>
-      </div>
-      <button type="button" class="btn-sm btn-primary" onclick="lancarAtividadeProgramada()">Lançar Programação</button>
-      <div class="alert alert-error" id="erroProg"></div>
-      <div class="alert alert-success" id="okProg">Atividade programada lançada com sucesso!</div>
 
-      <div id="boxMensagemProg" style="display:none; margin-top:14px;">
-        <div class="previa-box" style="display:block; margin-top:0;">
-          <span class="previa-label">Mensagem Consolidada da Programação (WhatsApp)</span>
-          <div id="textoMensagemProg"></div>
-        </div>
-        <div class="acoes-finais" style="margin-top:10px;">
-          <button type="button" class="btn-wpp" onclick="enviarProgramacaoWpp()">Enviar Todas no WhatsApp</button>
-          <button type="button" class="btn-outline" onclick="copiarMensagemProgramacao()">Copiar Programação</button>
-        </div>
-        <div class="alert alert-info" id="avisoProgWpp"></div>
-        <div class="link-grupo-box" id="linkGrupoProgBox">
-          <div id="linkGrupoProgTexto"></div>
-          <a id="linkGrupoProgDireto" href="https://chat.whatsapp.com/E0NTlX2jqwa6BAOnYFiWFi?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">
-            Abrir Grupo no WhatsApp
-          </a>
-        </div>
+        <div class="lista-gerenciar" id="listaProgramadasAdmin"></div>
       </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:18px; margin-bottom:10px; flex-wrap:wrap;">
-        <h4 style="margin:0;">Atividades Programadas Lançadas</h4>
-        <button type="button" class="btn-sm btn-wpp" onclick="prepararEEnviarTodasProgramadasWpp()">Enviar Programação no WhatsApp</button>
+      <!-- Aba 2: Gerenciar Equipe Elétrica -->
+      <div id="conteudoAbaEquipe" style="display:none;">
+        <label for="novoNomeEquipe">Adicionar colaborador à equipe de Elétrica</label>
+        <div class="linha-add">
+          <input type="text" id="novoNomeEquipe" placeholder="Nome do colaborador" onkeydown="if(event.key==='Enter') adicionarColaboradorEquipe();">
+          <button type="button" class="btn-primary" onclick="adicionarColaboradorEquipe()">Adicionar</button>
+        </div>
+        <div class="status-msg" id="statusEquipeMsg"></div>
+        <div class="lista-gerenciar" id="listaGerenciarEquipe"></div>
       </div>
-      <div class="lista-nomes-admin" id="listaProgAdmin"></div>
+
+      <!-- Aba 3: Configurar Grupo e Aviso WhatsApp -->
+      <div id="conteudoAbaGrupo" style="display:none;">
+        <div class="campo-grupo-config">
+          <div class="campo-grupo-config-titulo">Link do Grupo da Elétrica (WhatsApp)</div>
+          <input type="url" id="inputLinkGrupoEletrica" placeholder="https://chat.whatsapp.com/...">
+          <div class="hint">Usado no botão "Enviar no WhatsApp" e no atalho da tela principal.</div>
+        </div>
+
+        <div class="campo-grupo-config">
+          <div class="campo-grupo-config-titulo">Número para aviso de envio (apenas DDD + número)</div>
+          <input type="tel" id="inputNumeroAvisoWpp" placeholder="Ex: 27999998888">
+          <div class="hint">Ao enviar um RDO, será preparada a mensagem: "RDO de [Responsável] foi enviado".</div>
+        </div>
+
+        <button type="button" class="btn-success" onclick="salvarConfiguracoesGrupo()">Salvar Configurações de WhatsApp</button>
+        <div class="status-msg" id="statusGrupoMsg"></div>
+      </div>
     </div>
-
-    <!-- Aba 1: Equipe Elétrica -->
-    <div class="aba-conteudo">
-      <h4>Gerenciar Colaboradores da Elétrica</h4>
-      <div class="add-row">
-        <input type="text" id="novoNomeEle" placeholder="Nome do colaborador" onkeydown="if(event.key==='Enter') adicionarNome()">
-        <button type="button" class="btn-sm btn-success" onclick="adicionarNome()">Adicionar</button>
-      </div>
-      <div class="lista-nomes-admin" id="listaEle"></div>
-    </div>
-
-    <!-- Aba 2: Grupo WhatsApp & Avisos -->
-    <div class="aba-conteudo">
-      <h4>Configurações de WhatsApp & Aviso</h4>
-      <div class="field">
-        <label for="linkEle">Link do Grupo WhatsApp (Elétrica)</label>
-        <div class="add-row">
-          <input type="text" id="linkEle" placeholder="https://chat.whatsapp.com/...">
-          <button type="button" class="btn-sm btn-outline" onclick="restaurarLinkPadrao()">Restaurar Padrão</button>
-        </div>
-      </div>
-      <div class="field">
-        <label for="numeroAvisoWpp">Número para Confirmação ("RDO de [Nome] foi enviado")</label>
-        <input type="text" id="numeroAvisoWpp" placeholder="Ex: 5527999999999 (DDI + DDD + Número)">
-      </div>
-      <div class="field">
-        <label for="avisoPrincipalTexto">Texto do Banner Informativo</label>
-        <textarea id="avisoPrincipalTexto" style="min-height:65px;"></textarea>
-      </div>
-      <button type="button" class="btn-sm btn-primary" onclick="salvarConfig()">Salvar Configurações</button>
-      <div class="alert alert-success" id="salvoOk">Configurações salvas com sucesso!</div>
-    </div>
-  </section>
-
-  <footer class="rodape">
-    Força Sul Consórcio • RDO Digital — Setor Elétrica
-  </footer>
-</main>
+  </div>
+</div>
 
 <script>
-const AREA_FIXA = "Elétrica";
-const LINK_GRUPO_ELETRICA = "https://chat.whatsapp.com/E0NTlX2jqwa6BAOnYFiWFi?s=cl&p=a&iam=2";
-const NUMERO_AVISO_PADRAO = "";
+// URL do Web App do Google Apps Script para sincronização na nuvem
 const URL_API_NUVEM = "https://script.google.com/macros/s/AKfycbxON2EpJtUrn9xeGZabYqECAgEinByxSIOYC4RGjZuNzmLPwoGqjMzPQSLa3eS2GFxCNg/exec";
 
-const PADRAO = {
-  senha: "5863",
-  links: {
-    "Elétrica": LINK_GRUPO_ELETRICA
-  },
-  numeroAvisoWpp: NUMERO_AVISO_PADRAO,
-  equipeEletrica: [
-    "Carlos Eduardo",
-    "João Paulo",
-    "Marcos Vinícius",
-    "Rafael Santos",
-    "Lucas Almeida"
-  ],
-  avisos: {
-    principal: "Preencha os campos obrigatórios abaixo para registrar e enviar o RDO da equipe de Elétrica."
-  }
-};
+const SENHA_ADMIN = "5863";
+const CHAVE_EQUIPE_LOCAL = "equipeEletricaRDO";
+const CHAVE_CONFIG_LOCAL = "configRDOEletrica";
+const CHAVE_PROGRAMADAS_LOCAL = "programadasRDO";
 
-let cfg = null;
-let selecionados = [];
-let fotosBase64 = [];
-let listaAberta = false;
-let mensagemFinal = "";
+const EQUIPE_PADRAO = [
+  "Adriano",
+  "Carlos",
+  "Diego",
+  "Eduardo",
+  "Fernando",
+  "Gustavo",
+  "Henrique",
+  "Igor",
+  "João",
+  "Lucas"
+];
+
+let equipeEletrica = [];
+let participantesSelecionados = new Set();
+let programadorEquipeSelecionada = new Set();
 let atividadesProgramadas = [];
 let atividadeEmBaixaId = null;
-let modoAcessoPainel = "admin";
-let mensagemProgramacaoFinal = "";
+let fotosAnexadas = [];
+let ultimoTextoGerado = "";
+let modoModalAtual = "admin"; // "admin" ou "programador"
+let configGrupo = {
+  linkGrupoEletrica: "",
+  numeroAvisoWpp: ""
+};
 
-function carregarConfiguracoes() {
-  const salvo = localStorage.getItem("configRDO");
-  if (salvo) {
-    try {
-      const parsed = JSON.parse(salvo);
-      const linkSalvo = parsed.links && typeof parsed.links["Elétrica"] === "string" && parsed.links["Elétrica"].trim()
-        ? parsed.links["Elétrica"].trim()
-        : LINK_GRUPO_ELETRICA;
-      const numeroSalvo = typeof parsed.numeroAvisoWpp === "string"
-        ? parsed.numeroAvisoWpp.trim()
-        : NUMERO_AVISO_PADRAO;
-      const equipeSalva = Array.isArray(parsed.equipeEletrica) && parsed.equipeEletrica.length > 0
-        ? parsed.equipeEletrica
-        : [...PADRAO.equipeEletrica];
+// Normaliza qualquer valor de data para o formato ISO YYYY-MM-DD
+function normalizarDataISO(valor) {
+  if (!valor) return "";
+  if (valor instanceof Date && !isNaN(valor.getTime())) {
+    const y = valor.getFullYear();
+    const m = String(valor.getMonth() + 1).padStart(2, "0");
+    const d = String(valor.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
 
-      cfg = {
-        senha: parsed.senha || PADRAO.senha,
-        links: {
-          "Elétrica": linkSalvo
-        },
-        numeroAvisoWpp: numeroSalvo,
-        equipeEletrica: equipeSalva,
-        avisos: { ...PADRAO.avisos, ...(parsed.avisos || {}) }
-      };
-    } catch (e) {
-      cfg = {
-        senha: PADRAO.senha,
-        links: { "Elétrica": LINK_GRUPO_ELETRICA },
-        numeroAvisoWpp: NUMERO_AVISO_PADRAO,
-        equipeEletrica: [...PADRAO.equipeEletrica],
-        avisos: { ...PADRAO.avisos }
-      };
-    }
-  } else {
-    cfg = {
-      senha: PADRAO.senha,
-      links: { "Elétrica": LINK_GRUPO_ELETRICA },
-      numeroAvisoWpp: NUMERO_AVISO_PADRAO,
-      equipeEletrica: [...PADRAO.equipeEletrica],
-      avisos: { ...PADRAO.avisos }
-    };
+  const str = String(valor).trim();
+  if (!str) return "";
+
+  // Formato ISO YYYY-MM-DD
+  const isoMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (isoMatch) {
+    return `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+  }
+
+  // Formato brasileiro DD/MM/AAAA
+  const brMatch = str.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  if (brMatch) {
+    return `${brMatch[3]}-${brMatch[2]}-${brMatch[1]}`;
+  }
+
+  // Fallback para strings de data por extenso (ex: "Sun Dec 06 2026 00:00:00 GMT-0300 ...")
+  const parsed = new Date(str);
+  if (!isNaN(parsed.getTime())) {
+    const y = parsed.getFullYear();
+    const m = String(parsed.getMonth() + 1).padStart(2, "0");
+    const d = String(parsed.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  return "";
+}
+
+// Formata qualquer data para o padrão brasileiro DD/MM/AAAA
+function formatarDataBR(dataISO) {
+  if (!dataISO) return "";
+  const iso = normalizarDataISO(dataISO);
+  if (iso) {
+    const [ano, mes, dia] = iso.split("-");
+    return `${dia}/${mes}/${ano}`;
+  }
+
+  const str = String(dataISO).trim();
+  const matchBR = str.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  if (matchBR) {
+    return `${matchBR[1]}/${matchBR[2]}/${matchBR[3]}`;
+  }
+
+  return str;
+}
+
+function iniciarVinhetaAbertura() {
+  const splash = document.getElementById("splashScreen");
+  const barra = document.getElementById("splashBarraFill");
+  const status = document.getElementById("splashStatus");
+  if (!splash) return;
+
+  requestAnimationFrame(() => {
+    if (barra) barra.style.width = "100%";
+  });
+
+  setTimeout(() => {
+    if (status) status.textContent = "Tudo pronto!";
+  }, 1100);
+
+  setTimeout(() => {
+    splash.classList.add("ocultar");
+  }, 1850);
+}
+
+function carregarDadosLocais() {
+  try {
+    const salvaEquipe = JSON.parse(localStorage.getItem(CHAVE_EQUIPE_LOCAL) || "null");
+    equipeEletrica = Array.isArray(salvaEquipe) && salvaEquipe.length > 0
+      ? [...new Set(salvaEquipe.map(n => String(n || "").trim()).filter(Boolean))]
+      : [...EQUIPE_PADRAO];
+  } catch (e) {
+    equipeEletrica = [...EQUIPE_PADRAO];
   }
 
   try {
-    const progSalvas = localStorage.getItem("programadasRDO");
-    atividadesProgramadas = progSalvas ? JSON.parse(progSalvas) : [];
-    if (!Array.isArray(atividadesProgramadas)) atividadesProgramadas = [];
+    const salvaConfig = JSON.parse(localStorage.getItem(CHAVE_CONFIG_LOCAL) || "{}");
+    configGrupo = {
+      linkGrupoEletrica: String(salvaConfig.linkGrupoEletrica || "").trim(),
+      numeroAvisoWpp: String(salvaConfig.numeroAvisoWpp || "").replace(/\D/g, "")
+    };
+  } catch (e) {
+    configGrupo = { linkGrupoEletrica: "", numeroAvisoWpp: "" };
+  }
+
+  try {
+    const salvasProg = JSON.parse(localStorage.getItem(CHAVE_PROGRAMADAS_LOCAL) || "[]");
+    atividadesProgramadas = Array.isArray(salvasProg)
+      ? salvasProg.map(item => ({
+          ...item,
+          data: normalizarDataISO(item.data),
+          equipe: Array.isArray(item.equipe) ? item.equipe : []
+        }))
+      : [];
   } catch (e) {
     atividadesProgramadas = [];
   }
 }
 
-function obterLinkGrupoEletrica() {
-  const link = cfg && cfg.links && cfg.links["Elétrica"];
-  return (typeof link === "string" && link.trim()) ? link.trim() : LINK_GRUPO_ELETRICA;
+function salvarDadosLocais() {
+  localStorage.setItem(CHAVE_EQUIPE_LOCAL, JSON.stringify(equipeEletrica));
+  localStorage.setItem(CHAVE_CONFIG_LOCAL, JSON.stringify(configGrupo));
+  localStorage.setItem(CHAVE_PROGRAMADAS_LOCAL, JSON.stringify(atividadesProgramadas));
 }
 
-function obterNumeroAvisoWpp() {
-  const raw = cfg && typeof cfg.numeroAvisoWpp === "string" ? cfg.numeroAvisoWpp : "";
-  return raw.replace(/\D/g, "");
-}
-
-function atualizarLinkGrupoVisual(linkGrupo) {
-  const anchor = document.getElementById("linkGrupoDireto");
-  if (anchor) {
-    anchor.href = linkGrupo || LINK_GRUPO_ELETRICA;
+function atualizarLinkGrupoVisual() {
+  const linkEl = document.getElementById("linkGrupoDireto");
+  if (!linkEl) return;
+  if (configGrupo.linkGrupoEletrica) {
+    linkEl.href = configGrupo.linkGrupoEletrica;
+    linkEl.style.display = "inline-flex";
+  } else {
+    linkEl.href = "#";
+    linkEl.style.display = "none";
   }
 }
 
-function exibirLinkGrupoNaTela(linkGrupo, textoInstrucao) {
-  const box = document.getElementById("linkGrupoBox");
-  const textoEl = document.getElementById("linkGrupoTexto");
-  const anchor = document.getElementById("linkGrupoDireto");
-  if (!box || !textoEl || !anchor) return;
-  textoEl.textContent = textoInstrucao;
-  anchor.href = linkGrupo || LINK_GRUPO_ELETRICA;
-  box.style.display = "block";
-}
+async function sincronizarDaNuvem() {
+  if (!URL_API_NUVEM || URL_API_NUVEM.includes("EXEMPLO")) return;
 
-function mostrarAvisoFallbackWpp(texto) {
-  const el = document.getElementById("avisoFallbackWpp");
-  if (!el) return;
-  el.textContent = texto;
-  el.style.display = "block";
-}
-
-function montarTextoConfirmacaoRdo(nomeResponsavel) {
-  const nome = (nomeResponsavel || "").trim() || "Colaborador";
-  return `RDO de ${nome} foi enviado`;
-}
-
-function atualizarNotificacaoNumeroWpp(nomeResponsavel) {
-  const box = document.getElementById("notificacaoNumeroBox");
-  const textoEl = document.getElementById("notificacaoNumeroTexto");
-  const anchor = document.getElementById("linkNotificacaoNumero");
-  if (!box || !textoEl || !anchor) return;
-
-  const numero = obterNumeroAvisoWpp();
-  if (!numero) {
-    box.style.display = "none";
-    return;
-  }
-
-  const textoAviso = montarTextoConfirmacaoRdo(nomeResponsavel);
-  textoEl.textContent = `Aviso pronto para o número (${numero}): "${textoAviso}"`;
-  anchor.href = `https://wa.me/${numero}?text=${encodeURIComponent(textoAviso)}`;
-  box.style.display = "block";
-}
-
-function atualizarStatusNuvem(msg) {
-  const el = document.getElementById("statusSincronizacaoEquipe");
-  if (el) el.textContent = msg;
-}
-
-async function sincronizarEquipeDaNuvem() {
-  if (!URL_API_NUVEM) return;
   try {
     const resp = await fetch(`${URL_API_NUVEM}?acao=obterEquipeEletrica`, {
       method: "GET",
@@ -1409,809 +1160,354 @@ async function sincronizarEquipeDaNuvem() {
     });
     if (!resp.ok) return;
     const data = await resp.json();
-    const listaRemota = Array.isArray(data?.equipeEletrica) ? data.equipeEletrica : null;
+    if (!data || data.ok === false) return;
 
-    if (listaRemota && listaRemota.length > 0) {
-      cfg.equipeEletrica = [...new Set(listaRemota.map(n => String(n).trim()).filter(Boolean))];
-      localStorage.setItem("configRDO", JSON.stringify(cfg));
-      selecionados = selecionados.filter(n => cfg.equipeEletrica.includes(n));
-      renderizarListaNomes();
-      atualizarExibicaoSelecionados();
-      if (document.getElementById("painelAdmin")?.style.display === "block") {
-        carregarListaEquipeAdmin();
-        renderizarCheckboxesProgramador();
-      }
-      atualizarStatusNuvem("Sincronização na nuvem: equipe atualizada com sucesso.");
+    if (Array.isArray(data.equipeEletrica) && data.equipeEletrica.length > 0) {
+      equipeEletrica = [...new Set(data.equipeEletrica.map(n => String(n || "").trim()).filter(Boolean))];
+      participantesSelecionados.forEach(nome => {
+        if (!equipeEletrica.includes(nome)) participantesSelecionados.delete(nome);
+      });
+      programadorEquipeSelecionada.forEach(nome => {
+        if (!equipeEletrica.includes(nome)) programadorEquipeSelecionada.delete(nome);
+      });
     }
 
-    if (Array.isArray(data?.atividadesProgramadas)) {
-      atividadesProgramadas = data.atividadesProgramadas;
-      localStorage.setItem("programadasRDO", JSON.stringify(atividadesProgramadas));
-      renderizarAtividadesProgramadas();
-      if (document.getElementById("painelAdmin")?.style.display === "block") {
-        renderizarListaProgramadasAdmin();
-      }
+    if (data.links && typeof data.links.eletrica === "string") {
+      configGrupo.linkGrupoEletrica = data.links.eletrica.trim();
     }
-  } catch (e) {
-    atualizarStatusNuvem("Sincronização na nuvem: usando cache local.");
-  }
-}
+    if (typeof data.numeroAvisoWpp === "string") {
+      configGrupo.numeroAvisoWpp = data.numeroAvisoWpp.replace(/\D/g, "");
+    }
 
-async function salvarEquipeNaNuvem(lista) {
-  if (!URL_API_NUVEM) return;
-  try {
-    await fetch(URL_API_NUVEM, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        acao: "salvarEquipeEletrica",
-        equipeEletrica: lista,
-        links: cfg.links,
-        numeroAvisoWpp: cfg.numeroAvisoWpp,
-        avisos: cfg.avisos
-      })
-    });
-    atualizarStatusNuvem("Sincronização na nuvem: alterações enviadas.");
-  } catch (e) {
-    atualizarStatusNuvem("Sincronização na nuvem: salvo localmente (sem conexão).");
-  }
-}
+    if (Array.isArray(data.atividadesProgramadas)) {
+      atividadesProgramadas = data.atividadesProgramadas.map(item => ({
+        id: String(item.id || ""),
+        local: String(item.local || ""),
+        data: normalizarDataISO(item.data),
+        descricao: String(item.descricao || ""),
+        equipe: Array.isArray(item.equipe)
+          ? item.equipe.map(s => String(s || "").trim()).filter(Boolean)
+          : String(item.equipe || "").split(",").map(s => s.trim()).filter(Boolean),
+        status: String(item.status || "Programada"),
+        baixaPor: String(item.baixaPor || ""),
+        baixaEm: String(item.baixaEm || "")
+      }));
+    }
 
-async function sincronizarProgramadasNaNuvem() {
-  localStorage.setItem("programadasRDO", JSON.stringify(atividadesProgramadas));
-  if (!URL_API_NUVEM) return;
-  try {
-    await fetch(URL_API_NUVEM, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        acao: "salvarAtividadesProgramadas",
-        atividadesProgramadas: atividadesProgramadas
-      })
-    });
-  } catch (e) {
-    // Mantém salvo localmente se estiver offline
-  }
-}
-
-function iniciarVinhetaAbertura() {
-  const splash = document.getElementById("splashScreen");
-  const statusEl = document.getElementById("splashStatus");
-  if (!splash) return;
-
-  setTimeout(() => {
-    if (statusEl) statusEl.textContent = "Carregando equipe e atividades...";
-  }, 900);
-
-  setTimeout(() => {
-    splash.classList.add("oculta");
-  }, 2200);
-}
-
-function iniciar() {
-  carregarConfiguracoes();
-  const hoje = new Date().toISOString().split("T")[0];
-  const campoData = document.getElementById("dataAtividade");
-  if (campoData && !campoData.value) {
-    campoData.value = hoje;
-  }
-  document.getElementById("avisoPrincipal").textContent = cfg.avisos.principal;
-  atualizarLinkGrupoVisual(obterLinkGrupoEletrica());
-  renderizarListaNomes();
-  atualizarExibicaoSelecionados();
-  renderizarAtividadesProgramadas();
-  sincronizarEquipeDaNuvem();
-  iniciarVinhetaAbertura();
-}
-
-function alternarLista() {
-  listaAberta = !listaAberta;
-  document.getElementById("listaNomes").style.display = listaAberta ? "block" : "none";
-  document.getElementById("filtroEquipeWrap").style.display = listaAberta ? "block" : "none";
-  document.getElementById("btnConfirmarLista").style.display = listaAberta ? "inline-block" : "none";
-  document.getElementById("seta").textContent = listaAberta ? "▲" : "▼";
-  if (listaAberta) {
+    salvarDadosLocais();
+    atualizarLinkGrupoVisual();
     renderizarListaNomes();
+    renderizarEquipeProgramador();
+    renderizarAtividadesProgramadas();
+    renderizarListaGerenciarEquipe();
+    renderizarListaProgramadasAdmin();
+  } catch (err) {
+    // Mantém funcionamento offline/local sem interromper o usuário
   }
 }
 
-function confirmarSelecao() {
-  if (listaAberta) {
-    alternarLista();
+async function enviarPostNuvem(payload) {
+  if (!URL_API_NUVEM || URL_API_NUVEM.includes("EXEMPLO")) return false;
+  try {
+    await fetch(URL_API_NUVEM, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    return true;
+  } catch (err) {
+    return false;
   }
 }
 
 function renderizarListaNomes() {
-  const container = document.getElementById("listaNomes");
-  if (!container) return;
-  const termo = (document.getElementById("filtroEquipe")?.value || "").trim().toLowerCase();
-  container.innerHTML = "";
+  const termo = (document.getElementById("buscaParticipante").value || "").trim().toLowerCase();
+  const box = document.getElementById("listaNomesBox");
+  box.innerHTML = "";
 
-  const ordenada = [...cfg.equipeEletrica].sort((a, b) => a.localeCompare(b, "pt-BR"));
-  const filtrada = termo ? ordenada.filter(n => n.toLowerCase().includes(termo)) : ordenada;
+  const filtrados = equipeEletrica.filter(nome => nome.toLowerCase().includes(termo));
 
-  if (filtrada.length === 0) {
-    container.innerHTML = `<div class="aviso-pequeno" style="padding:12px;">Nenhum colaborador encontrado.</div>`;
+  if (filtrados.length === 0) {
+    box.innerHTML = '<div class="hint" style="padding:8px;">Nenhum colaborador encontrado.</div>';
+    atualizarExibicaoSelecionados();
     return;
   }
 
-  filtrada.forEach((nome, idx) => {
-    const marcado = selecionados.includes(nome);
-    const div = document.createElement("div");
-    div.className = "item-opcao" + (marcado ? " selecionado" : "");
-    const cbId = `eq_cb_${idx}`;
+  filtrados.forEach(nome => {
+    const label = document.createElement("label");
+    label.className = "item-nome";
 
     const cb = document.createElement("input");
     cb.type = "checkbox";
-    cb.id = cbId;
-    cb.checked = marcado;
-    cb.onchange = () => toggleNome(nome);
-
-    const lbl = document.createElement("label");
-    lbl.htmlFor = cbId;
-    lbl.style.margin = "0";
-    lbl.style.flex = "1";
-    lbl.style.cursor = "pointer";
-    lbl.textContent = nome;
-
-    div.appendChild(cb);
-    div.appendChild(lbl);
-    container.appendChild(div);
-  });
-}
-
-function toggleNome(nome) {
-  if (selecionados.includes(nome)) {
-    selecionados = selecionados.filter(n => n !== nome);
-  } else {
-    selecionados.push(nome);
-  }
-  renderizarListaNomes();
-  atualizarExibicaoSelecionados();
-}
-
-function atualizarExibicaoSelecionados() {
-  const box = document.getElementById("selecionados");
-  if (!box) return;
-  box.innerHTML = "";
-
-  if (selecionados.length === 0) {
-    box.innerHTML = `<span class="aviso-pequeno" style="margin:0;">Nenhum participante selecionado.</span>`;
-    return;
-  }
-
-  selecionados.forEach(nome => {
-    const chip = document.createElement("span");
-    chip.className = "selecionado-item";
-    chip.textContent = nome;
-
-    const btnRem = document.createElement("button");
-    btnRem.type = "button";
-    btnRem.className = "remover";
-    btnRem.title = "Remover";
-    btnRem.textContent = "×";
-    btnRem.onclick = () => {
-      selecionados = selecionados.filter(n => n !== nome);
-      renderizarListaNomes();
+    cb.checked = participantesSelecionados.has(nome);
+    cb.onchange = () => {
+      if (cb.checked) participantesSelecionados.add(nome);
+      else participantesSelecionados.delete(nome);
       atualizarExibicaoSelecionados();
     };
-
-    chip.appendChild(btnRem);
-    box.appendChild(chip);
-  });
-}
-
-function limparSelecao() {
-  selecionados = [];
-  renderizarListaNomes();
-  atualizarExibicaoSelecionados();
-}
-
-function processarFotos(files) {
-  if (!files || files.length === 0) return;
-  Array.from(files).forEach(file => {
-    if (!file.type.startsWith("image/")) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      const img = new Image();
-      img.onload = () => {
-        const maxDim = 1280;
-        let w = img.width;
-        let h = img.height;
-        if (w > maxDim || h > maxDim) {
-          if (w > h) {
-            h = Math.round((h * maxDim) / w);
-            w = maxDim;
-          } else {
-            w = Math.round((w * maxDim) / h);
-            h = maxDim;
-          }
-        }
-        const canvas = document.createElement("canvas");
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, w, h);
-        const comprimida = canvas.toDataURL("image/jpeg", 0.78);
-        fotosBase64.push(comprimida);
-        renderizarPreviewFotos();
-      };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-function renderizarPreviewFotos() {
-  const grid = document.getElementById("previewFotos");
-  if (!grid) return;
-  grid.innerHTML = "";
-  fotosBase64.forEach((src, idx) => {
-    const card = document.createElement("div");
-    card.className = "foto-card";
-
-    const wrap = document.createElement("div");
-    wrap.className = "foto-thumb-wrap";
-
-    const img = document.createElement("img");
-    img.src = src;
-    img.alt = `Foto ${idx + 1}`;
-
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "remover";
-    btn.textContent = "×";
-    btn.onclick = () => {
-      fotosBase64.splice(idx, 1);
-      renderizarPreviewFotos();
-    };
-
-    wrap.appendChild(img);
-    wrap.appendChild(btn);
-    card.appendChild(wrap);
-    grid.appendChild(card);
-  });
-}
-
-function formatarDataBR(dataISO) {
-  if (!dataISO || !dataISO.includes("-")) return dataISO || "";
-  const [ano, mes, dia] = dataISO.split("-");
-  return `${dia}/${mes}/${ano}`;
-}
-
-function copiarTextoSeguro(texto) {
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(texto).catch(() => copiarFallbackTextarea(texto));
-  } else {
-    copiarFallbackTextarea(texto);
-  }
-}
-
-function copiarFallbackTextarea(texto) {
-  const ta = document.createElement("textarea");
-  ta.value = texto;
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.focus();
-  ta.select();
-  try {
-    document.execCommand("copy");
-  } catch (e) {
-    // Ignora falha silenciosamente
-  }
-  document.body.removeChild(ta);
-}
-
-function abrirSenha(modo = "admin") {
-  modoAcessoPainel = modo;
-  carregarConfiguracoes();
-  const lbl = document.getElementById("labelSenhaAcesso");
-  if (lbl) {
-    lbl.textContent = modo === "programador"
-      ? "Senha do Programador de Atividades"
-      : "Senha de Administrador";
-  }
-  document.getElementById("painelSenha").style.display = "block";
-  document.getElementById("senhaAdmin").value = "";
-  document.getElementById("erroSenha").style.display = "none";
-  document.getElementById("painelSenha").scrollIntoView({ behavior: "smooth" });
-}
-
-function fecharSenha() {
-  document.getElementById("painelSenha").style.display = "none";
-}
-
-function verificarSenha() {
-  carregarConfiguracoes();
-  if (document.getElementById("senhaAdmin").value === cfg.senha) {
-    fecharSenha();
-    abrirPainelAdmin(modoAcessoPainel === "programador" ? 0 : 1);
-  } else {
-    document.getElementById("erroSenha").style.display = "block";
-  }
-}
-
-function abrirPainelAdmin(abaInicial = 0) {
-  carregarConfiguracoes();
-  document.getElementById("linkEle").value = obterLinkGrupoEletrica();
-  document.getElementById("numeroAvisoWpp").value = obterNumeroAvisoWpp();
-  document.getElementById("avisoPrincipalTexto").value = cfg.avisos.principal;
-  const hoje = new Date().toISOString().split("T")[0];
-  if (!document.getElementById("progData").value) {
-    document.getElementById("progData").value = hoje;
-  }
-  carregarListaEquipeAdmin();
-  renderizarCheckboxesProgramador();
-  renderizarListaProgramadasAdmin();
-  trocarAba(abaInicial);
-  document.getElementById("painelAdmin").style.display = "block";
-  document.getElementById("painelAdmin").scrollIntoView({ behavior: "smooth" });
-}
-
-function fecharAdmin() {
-  document.getElementById("painelAdmin").style.display = "none";
-}
-
-function trocarAba(indice) {
-  document.querySelectorAll(".aba-btn").forEach((btn, idx) => {
-    btn.classList.toggle("ativa", idx === indice);
-  });
-  document.querySelectorAll(".aba-conteudo").forEach((conteudo, idx) => {
-    conteudo.classList.toggle("ativa", idx === indice);
-  });
-}
-
-function carregarListaEquipeAdmin() {
-  const lista = document.getElementById("listaEle");
-  if (!lista) return;
-  lista.innerHTML = "";
-  cfg.equipeEletrica.forEach((nome, idx) => {
-    const item = document.createElement("div");
-    item.className = "nome-item-admin";
 
     const span = document.createElement("span");
     span.textContent = nome;
 
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn-sm btn-danger";
-    btn.style.padding = "5px 10px";
-    btn.style.fontSize = "12px";
-    btn.textContent = "Excluir";
-    btn.onclick = () => excluirNome(idx);
+    label.appendChild(cb);
+    label.appendChild(span);
+    box.appendChild(label);
+  });
 
-    item.appendChild(span);
-    item.appendChild(btn);
-    lista.appendChild(item);
+  atualizarExibicaoSelecionados();
+}
+
+function atualizarExibicaoSelecionados() {
+  const box = document.getElementById("selecionadosBox");
+  const lista = Array.from(participantesSelecionados);
+  if (lista.length === 0) {
+    box.textContent = "Nenhum participante selecionado.";
+    return;
+  }
+  box.innerHTML = "";
+  lista.forEach(nome => {
+    const chip = document.createElement("span");
+    chip.className = "chip-nome";
+    chip.textContent = nome;
+    box.appendChild(chip);
   });
 }
 
-function restaurarLinkPadrao() {
-  document.getElementById("linkEle").value = LINK_GRUPO_ELETRICA;
+function selecionarTodosFiltrados(marcar) {
+  const termo = (document.getElementById("buscaParticipante").value || "").trim().toLowerCase();
+  const filtrados = equipeEletrica.filter(nome => nome.toLowerCase().includes(termo));
+  filtrados.forEach(nome => {
+    if (marcar) participantesSelecionados.add(nome);
+    else participantesSelecionados.delete(nome);
+  });
+  renderizarListaNomes();
 }
 
-function salvarConfig() {
-  const novoLink = document.getElementById("linkEle").value.trim() || LINK_GRUPO_ELETRICA;
-  const novoNumero = document.getElementById("numeroAvisoWpp").value.trim().replace(/\D/g, "");
-  const novoAviso = document.getElementById("avisoPrincipalTexto").value.trim() || PADRAO.avisos.principal;
+function renderizarEquipeProgramador() {
+  const box = document.getElementById("listaProgramadorEquipeBox");
+  if (!box) return;
+  box.innerHTML = "";
 
-  cfg.links["Elétrica"] = novoLink;
-  cfg.numeroAvisoWpp = novoNumero;
-  cfg.avisos.principal = novoAviso;
-
-  localStorage.setItem("configRDO", JSON.stringify(cfg));
-  document.getElementById("avisoPrincipal").textContent = cfg.avisos.principal;
-  atualizarLinkGrupoVisual(novoLink);
-  salvarEquipeNaNuvem(cfg.equipeEletrica);
-
-  const ok = document.getElementById("salvoOk");
-  ok.style.display = "block";
-  setTimeout(() => { ok.style.display = "none"; }, 3000);
-}
-
-function adicionarNome() {
-  const input = document.getElementById("novoNomeEle");
-  const nome = input.value.trim();
-  if (!nome) return;
-  if (!cfg.equipeEletrica.includes(nome)) {
-    cfg.equipeEletrica.push(nome);
+  if (equipeEletrica.length === 0) {
+    box.innerHTML = '<div class="hint" style="padding:8px;">Cadastre colaboradores na aba Equipe Elétrica.</div>';
+    return;
   }
-  input.value = "";
-  localStorage.setItem("configRDO", JSON.stringify(cfg));
-  carregarListaEquipeAdmin();
-  renderizarListaNomes();
-  renderizarCheckboxesProgramador();
-  salvarEquipeNaNuvem(cfg.equipeEletrica);
-}
 
-function excluirNome(idx) {
-  if (idx < 0 || idx >= cfg.equipeEletrica.length) return;
-  const removido = cfg.equipeEletrica[idx];
-  cfg.equipeEletrica.splice(idx, 1);
-  selecionados = selecionados.filter(n => n !== removido);
-  localStorage.setItem("configRDO", JSON.stringify(cfg));
-  carregarListaEquipeAdmin();
-  renderizarListaNomes();
-  renderizarCheckboxesProgramador();
-  atualizarExibicaoSelecionados();
-  salvarEquipeNaNuvem(cfg.equipeEletrica);
-}
+  equipeEletrica.forEach(nome => {
+    const label = document.createElement("label");
+    label.className = "item-nome";
 
-function renderizarCheckboxesProgramador() {
-  const container = document.getElementById("listaEscaladosProg");
-  if (!container) return;
-  container.innerHTML = "";
-  const ordenada = [...cfg.equipeEletrica].sort((a, b) => a.localeCompare(b, "pt-BR"));
-  ordenada.forEach((nome, idx) => {
-    const div = document.createElement("div");
-    div.className = "item-opcao";
-    const cbId = `prog_col_${idx}`;
     const cb = document.createElement("input");
     cb.type = "checkbox";
-    cb.id = cbId;
-    cb.value = nome;
-    cb.onchange = () => div.classList.toggle("selecionado", cb.checked);
+    cb.checked = programadorEquipeSelecionada.has(nome);
+    cb.onchange = () => {
+      if (cb.checked) programadorEquipeSelecionada.add(nome);
+      else programadorEquipeSelecionada.delete(nome);
+    };
 
-    const lbl = document.createElement("label");
-    lbl.htmlFor = cbId;
-    lbl.style.margin = "0";
-    lbl.style.flex = "1";
-    lbl.style.cursor = "pointer";
-    lbl.textContent = nome;
+    const span = document.createElement("span");
+    span.textContent = nome;
 
-    div.appendChild(cb);
-    div.appendChild(lbl);
-    container.appendChild(div);
+    label.appendChild(cb);
+    label.appendChild(span);
+    box.appendChild(label);
   });
 }
 
-function lancarAtividadeProgramada() {
-  const local = document.getElementById("progLocal").value.trim();
-  const data = document.getElementById("progData").value.trim();
-  const descricao = document.getElementById("progDesc").value.trim();
-  const erroEl = document.getElementById("erroProg");
-  const okEl = document.getElementById("okProg");
+function montarMensagemProgramacaoConsolidada(listaItens) {
+  const itens = Array.isArray(listaItens) && listaItens.length > 0 ? listaItens : atividadesProgramadas;
+  if (!itens || itens.length === 0) return "";
 
-  erroEl.style.display = "none";
-  okEl.style.display = "none";
+  const dataRefISO = normalizarDataISO(itens[0].data) || normalizarDataISO(new Date());
+  const dataCabecalho = formatarDataBR(dataRefISO);
 
-  const marcados = Array.from(
-    document.querySelectorAll("#listaEscaladosProg input[type='checkbox']:checked")
-  ).map(cb => cb.value);
+  const blocos = itens.map(item => {
+    const local = String(item.local || "Local não informado").trim();
+    const atividade = String(item.descricao || "").trim();
+    const equipeStr = Array.isArray(item.equipe) && item.equipe.length > 0
+      ? item.equipe.join(", ")
+      : String(item.equipe || "A definir");
 
-  if (!local) {
-    erroEl.textContent = "Informe o Local / Subestação / Painel.";
-    erroEl.style.display = "block";
+    return `🔴 *${local}:*\nAtividade: ${atividade}\nEquipe: ${equipeStr}`;
+  });
+
+  return `*Atividades programadas para hoje - ${dataCabecalho}*\n\n${blocos.join("\n\n")}`;
+}
+
+function exibirCaixaMensagemProgramacao(texto) {
+  const caixa = document.getElementById("caixaProgWpp");
+  const textoEl = document.getElementById("textoProgWpp");
+  if (!caixa || !textoEl) return;
+  textoEl.textContent = texto;
+  caixa.style.display = texto ? "block" : "none";
+}
+
+async function copiarMensagemProgramacao() {
+  const texto = document.getElementById("textoProgWpp")?.textContent || montarMensagemProgramacaoConsolidada();
+  const statusEl = document.getElementById("statusProgramadorMsg");
+  if (!texto) return;
+  try {
+    await navigator.clipboard.writeText(texto);
+    if (statusEl) {
+      statusEl.style.color = "var(--success)";
+      statusEl.textContent = "Programação copiada para a área de transferência!";
+    }
+  } catch (e) {
+    if (statusEl) {
+      statusEl.style.color = "var(--warning)";
+      statusEl.textContent = "Selecione o texto da caixa acima para copiar.";
+    }
+  }
+}
+
+async function enviarTodasProgramacoesWhatsApp() {
+  const statusEl = document.getElementById("statusProgramadorMsg");
+  const texto = montarMensagemProgramacaoConsolidada();
+  if (!texto) {
+    if (statusEl) {
+      statusEl.style.color = "var(--danger)";
+      statusEl.textContent = "Não há atividades programadas para enviar.";
+    }
     return;
   }
-  if (!data) {
-    erroEl.textContent = "Informe a Data Programada.";
-    erroEl.style.display = "block";
-    return;
+
+  exibirCaixaMensagemProgramacao(texto);
+
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(texto);
+    }
+  } catch (e) {}
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ text });
+      if (statusEl) {
+        statusEl.style.color = "var(--success)";
+        statusEl.textContent = "Programação compartilhada no WhatsApp!";
+      }
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
   }
-  if (!descricao) {
-    erroEl.textContent = "Descreva o que deve ser feito.";
-    erroEl.style.display = "block";
-    return;
+
+  if (configGrupo.linkGrupoEletrica) {
+    window.open(configGrupo.linkGrupoEletrica, "_blank", "noopener,noreferrer");
+    if (statusEl) {
+      statusEl.style.color = "var(--success)";
+      statusEl.textContent = "Mensagem copiada! Grupo da Elétrica aberto para colar e enviar.";
+    }
+  } else {
+    const urlWpp = "https://api.whatsapp.com/send?text=" + encodeURIComponent(texto);
+    window.open(urlWpp, "_blank", "noopener,noreferrer");
+    if (statusEl) {
+      statusEl.style.color = "var(--success)";
+      statusEl.textContent = "WhatsApp aberto com todas as programações reunidas!";
+    }
   }
-  if (marcados.length === 0) {
-    erroEl.textContent = "Selecione ao menos um colaborador escalado.";
-    erroEl.style.display = "block";
+}
+
+async function lancarAtividadeProgramada() {
+  const dataISO = normalizarDataISO(document.getElementById("progData").value);
+  const local = (document.getElementById("progLocal").value || "").trim();
+  const descricao = (document.getElementById("progDesc").value || "").trim();
+  const equipe = Array.from(programadorEquipeSelecionada);
+  const statusEl = document.getElementById("statusProgramadorMsg");
+
+  if (!dataISO || !local || !descricao || equipe.length === 0) {
+    statusEl.style.color = "var(--danger)";
+    statusEl.textContent = "Preencha data, local, atividade e selecione ao menos 1 pessoa.";
     return;
   }
 
-  const nova = {
-    id: `PROG_${Date.now()}`,
+  const novaAtividade = {
+    id: "PROG-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+    data: dataISO,
     local,
-    data,
     descricao,
-    equipe: marcados,
+    equipe,
     status: "Programada",
-    criadoEm: new Date().toLocaleString("pt-BR"),
     baixaPor: "",
     baixaEm: ""
   };
 
-  atividadesProgramadas.unshift(nova);
-  sincronizarProgramadasNaNuvem();
+  atividadesProgramadas.unshift(novaAtividade);
+  salvarDadosLocais();
+  renderizarAtividadesProgramadas();
+  renderizarListaProgramadasAdmin();
 
   document.getElementById("progLocal").value = "";
   document.getElementById("progDesc").value = "";
-  document.querySelectorAll("#listaEscaladosProg input[type='checkbox']").forEach(cb => {
-    cb.checked = false;
-    cb.closest(".item-opcao")?.classList.remove("selecionado");
-  });
+  programadorEquipeSelecionada.clear();
+  renderizarEquipeProgramador();
 
-  renderizarListaProgramadasAdmin();
-  renderizarAtividadesProgramadas();
-
-  okEl.style.display = "block";
-  setTimeout(() => { okEl.style.display = "none"; }, 3000);
-
-  prepararMensagemTodasProgramadas(nova.data);
-}
-
-function obterAtividadesParaConsolidar(dataReferencia) {
-  const pendentes = atividadesProgramadas.filter(a => a.status !== "Baixada");
-  const base = pendentes.length > 0 ? pendentes : atividadesProgramadas;
-  if (!base || base.length === 0) return { dataRef: "", itens: [] };
-
-  const dataAlvo = dataReferencia || base[0].data || new Date().toISOString().split("T")[0];
-  const daData = base.filter(a => a.data === dataAlvo);
-  return {
-    dataRef: dataAlvo,
-    itens: daData.length > 0 ? daData : base
-  };
-}
-
-function montarTextoTodasProgramacoes(dataReferencia) {
-  const { dataRef, itens } = obterAtividadesParaConsolidar(dataReferencia);
-  if (!itens || itens.length === 0) return "";
-
-  const dataCabecalho = formatarDataBR(dataRef || new Date().toISOString().split("T")[0]);
-  const blocos = [
-    `*Atividades programadas para hoje - ${dataCabecalho}*`
-  ];
-
-  // Mantém a ordem em que foram programadas (mais antigas primeiro)
-  const ordenadas = [...itens].reverse();
-
-  ordenadas.forEach(item => {
-    const localLimpo = String(item.local || "").trim().replace(/:+$/, "");
-    const equipeTexto = (item.equipe || []).join(", ");
-    blocos.push(
-      `\n🔴 *${localLimpo}:*\nAtividade: ${String(item.descricao || "").trim()}\nEquipe: ${equipeTexto}`
-    );
-  });
-
-  return blocos.join("\n");
-}
-
-function prepararMensagemTodasProgramadas(dataReferencia) {
-  const texto = montarTextoTodasProgramacoes(dataReferencia);
-  const box = document.getElementById("boxMensagemProg");
-  const textoEl = document.getElementById("textoMensagemProg");
-  const avisoEl = document.getElementById("avisoProgWpp");
-  const linkBox = document.getElementById("linkGrupoProgBox");
-
-  if (!texto) {
-    mensagemProgramacaoFinal = "";
-    if (box) box.style.display = "none";
-    return false;
-  }
-
-  mensagemProgramacaoFinal = texto;
-  copiarTextoSeguro(mensagemProgramacaoFinal);
-
-  if (textoEl) {
-    textoEl.innerHTML = "";
-    const { dataRef, itens } = obterAtividadesParaConsolidar(dataReferencia);
-    const dataCabecalho = formatarDataBR(dataRef || new Date().toISOString().split("T")[0]);
-
-    const titulo = document.createElement("div");
-    titulo.style.fontWeight = "700";
-    titulo.textContent = `*Atividades programadas para hoje - ${dataCabecalho}*`;
-    textoEl.appendChild(titulo);
-
-    [...itens].reverse().forEach(item => {
-      const localLimpo = String(item.local || "").trim().replace(/:+$/, "");
-      const bloco = document.createElement("div");
-      bloco.style.marginTop = "12px";
-
-      const linhaLocal = document.createElement("div");
-      linhaLocal.style.color = "#f87171";
-      linhaLocal.style.fontWeight = "700";
-      linhaLocal.textContent = `🔴 *${localLimpo}:*`;
-
-      const linhaAtiv = document.createElement("div");
-      linhaAtiv.textContent = `Atividade: ${String(item.descricao || "").trim()}`;
-
-      const linhaEq = document.createElement("div");
-      linhaEq.textContent = `Equipe: ${(item.equipe || []).join(", ")}`;
-
-      bloco.appendChild(linhaLocal);
-      bloco.appendChild(linhaAtiv);
-      bloco.appendChild(linhaEq);
-      textoEl.appendChild(bloco);
-    });
-  }
-
-  if (avisoEl) {
-    avisoEl.textContent = "Todas as atividades programadas foram reunidas em uma única mensagem e copiadas!";
-    avisoEl.style.display = "block";
-  }
-  if (linkBox) linkBox.style.display = "none";
-  if (box) {
-    box.style.display = "block";
-    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
-  return true;
-}
-
-function prepararEEnviarTodasProgramadasWpp() {
-  const temMensagem = prepararMensagemTodasProgramadas();
-  if (!temMensagem) {
-    const erroEl = document.getElementById("erroProg");
-    if (erroEl) {
-      erroEl.textContent = "Nenhuma atividade programada lançada para enviar.";
-      erroEl.style.display = "block";
-    }
-    return;
-  }
-  enviarProgramacaoWpp();
-}
-
-function copiarMensagemProgramacao() {
-  if (!mensagemProgramacaoFinal) {
-    prepararMensagemTodasProgramadas();
-  }
-  if (!mensagemProgramacaoFinal) return;
-  copiarTextoSeguro(mensagemProgramacaoFinal);
-  const avisoEl = document.getElementById("avisoProgWpp");
-  if (avisoEl) {
-    avisoEl.textContent = "Mensagem consolidada da programação copiada!";
-    avisoEl.style.display = "block";
-  }
-}
-
-async function enviarProgramacaoWpp() {
-  if (!mensagemProgramacaoFinal) {
-    prepararMensagemTodasProgramadas();
-  }
-  if (!mensagemProgramacaoFinal) return;
-  copiarTextoSeguro(mensagemProgramacaoFinal);
-
-  const linkGrupo = obterLinkGrupoEletrica();
-  const avisoEl = document.getElementById("avisoProgWpp");
-  const linkBox = document.getElementById("linkGrupoProgBox");
-  const linkTexto = document.getElementById("linkGrupoProgTexto");
-  const linkAnchor = document.getElementById("linkGrupoProgDireto");
-
-  if (typeof navigator.share === "function") {
-    try {
-      await navigator.share({
-        title: "Programação de Atividade - Elétrica",
-        text: mensagemProgramacaoFinal
-      });
-      if (avisoEl) {
-        avisoEl.textContent = "Programação compartilhada! O texto também segue copiado caso queira colar no grupo.";
-        avisoEl.style.display = "block";
-      }
-      return;
-    } catch (err) {
-      // Se cancelar ou não suportar, abre o grupo da Elétrica logo abaixo
-    }
-  }
-
-  let abriu = false;
+  const msgConsolidada = montarMensagemProgramacaoConsolidada(atividadesProgramadas);
+  exibirCaixaMensagemProgramacao(msgConsolidada);
   try {
-    const win = window.open(linkGrupo, "_blank", "noopener,noreferrer");
-    if (win) abriu = true;
-  } catch (e) {
-    abriu = false;
-  }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(msgConsolidada);
+    }
+  } catch (e) {}
 
-  if (linkAnchor) linkAnchor.href = linkGrupo;
-  if (linkTexto) {
-    linkTexto.textContent = abriu
-      ? "Mensagem copiada! Abrindo o grupo da Elétrica — basta colar (Colar / Ctrl+V) e enviar:"
-      : "Mensagem copiada! Toque no botão abaixo para abrir o grupo da Elétrica e colar (Colar / Ctrl+V):";
-  }
-  if (linkBox) linkBox.style.display = "block";
-  if (avisoEl) {
-    avisoEl.textContent = "Mensagem da programação copiada com sucesso!";
-    avisoEl.style.display = "block";
-  }
+  await enviarPostNuvem({
+    acao: "salvarAtividadesProgramadas",
+    atividadesProgramadas
+  });
+
+  statusEl.style.color = "var(--success)";
+  statusEl.textContent = "Atividade lançada e mensagem consolidada preparada para o WhatsApp!";
 }
 
 function excluirAtividadeProgramada(id) {
   atividadesProgramadas = atividadesProgramadas.filter(a => a.id !== id);
   if (atividadeEmBaixaId === id) {
-    cancelarBaixaProgramada();
+    atividadeEmBaixaId = null;
   }
-  sincronizarProgramadasNaNuvem();
-  renderizarListaProgramadasAdmin();
+  salvarDadosLocais();
   renderizarAtividadesProgramadas();
-  if (document.getElementById("boxMensagemProg")?.style.display === "block") {
-    prepararMensagemTodasProgramadas();
-  }
+  renderizarListaProgramadasAdmin();
+  exibirCaixaMensagemProgramacao(montarMensagemProgramacaoConsolidada(atividadesProgramadas));
+  enviarPostNuvem({
+    acao: "salvarAtividadesProgramadas",
+    atividadesProgramadas
+  });
 }
 
 function renderizarListaProgramadasAdmin() {
-  const box = document.getElementById("listaProgAdmin");
+  const box = document.getElementById("listaProgramadasAdmin");
   if (!box) return;
   box.innerHTML = "";
 
   if (atividadesProgramadas.length === 0) {
-    box.innerHTML = `<div class="aviso-pequeno" style="padding:8px;">Nenhuma atividade programada lançada ainda.</div>`;
+    box.innerHTML = '<div class="hint" style="padding:10px;">Nenhuma atividade programada lançada.</div>';
     return;
   }
 
   atividadesProgramadas.forEach(item => {
-    const div = document.createElement("div");
-    div.className = "nome-item-admin";
-    div.style.flexDirection = "column";
-    div.style.alignItems = "stretch";
-    div.style.gap = "6px";
+    const linha = document.createElement("div");
+    linha.className = "linha-gerenciar";
 
-    const concluida = item.status === "Baixada";
-    div.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <strong>${item.local} — ${formatarDataBR(item.data)}</strong>
-        <span style="font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px; background:${concluida ? "#dcfce7" : "#dbeafe"}; color:${concluida ? "#166534" : "#1e40af"};">
-          ${concluida ? "Baixada" : "Pendente"}
-        </span>
-      </div>
-      <div style="font-size:13px; color:#334155;">${item.descricao}</div>
-      <div style="font-size:12px; color:#64748b;">Equipe: ${(item.equipe || []).join(", ")}</div>
-      ${concluida ? `<div style="font-size:12px; color:#15803d;">Baixa por ${item.baixaPor} em ${item.baixaEm}</div>` : ""}
-    `;
+    const info = document.createElement("div");
+    info.style.flex = "1";
+    const dataBR = formatarDataBR(item.data);
+    const equipeStr = Array.isArray(item.equipe) && item.equipe.length ? item.equipe.join(", ") : "Sem equipe";
+    const baixaTxt = item.status === "Baixada"
+      ? ` • Baixada por ${item.baixaPor || "Equipe"} (${item.baixaEm || ""})`
+      : " • Pendente";
 
-    const linhaBotoes = document.createElement("div");
-    linhaBotoes.style.display = "flex";
-    linhaBotoes.style.justifyContent = "flex-end";
-    linhaBotoes.style.gap = "8px";
-    linhaBotoes.style.flexWrap = "wrap";
+    info.innerHTML = `<strong>${escapeHtml(item.local)}</strong> (${escapeHtml(dataBR)})<br><span class="hint" style="margin:0;">${escapeHtml(item.descricao)} — ${escapeHtml(equipeStr)}${escapeHtml(baixaTxt)}</span>`;
 
-    const btnExcluir = document.createElement("button");
-    btnExcluir.type = "button";
-    btnExcluir.className = "btn-sm btn-danger";
-    btnExcluir.style.padding = "5px 10px";
-    btnExcluir.style.fontSize = "12px";
-    btnExcluir.textContent = "Remover";
-    btnExcluir.onclick = () => excluirAtividadeProgramada(item.id);
+    const btnDel = document.createElement("button");
+    btnDel.type = "button";
+    btnDel.className = "btn-mini btn-danger-mini";
+    btnDel.textContent = "Excluir";
+    btnDel.onclick = () => excluirAtividadeProgramada(item.id);
 
-    linhaBotoes.appendChild(btnExcluir);
-    div.appendChild(linhaBotoes);
-    box.appendChild(div);
-  });
-}
-
-function renderizarAtividadesProgramadas() {
-  const secao = document.getElementById("secaoProgramadas");
-  const lista = document.getElementById("listaProgramadasTela");
-  const contador = document.getElementById("contadorProgramadas");
-  if (!secao || !lista || !contador) return;
-
-  const pendentes = atividadesProgramadas.filter(a => a.status !== "Baixada");
-  contador.textContent = String(pendentes.length);
-
-  if (pendentes.length === 0) {
-    secao.style.display = "none";
-    return;
-  }
-
-  secao.style.display = "block";
-  lista.innerHTML = "";
-
-  pendentes.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "prog-item";
-
-    card.innerHTML = `
-      <div class="prog-item-topo">
-        <span class="prog-local">${item.local}</span>
-        <span class="prog-data">${formatarDataBR(item.data)}</span>
-      </div>
-      <div class="prog-desc">${item.descricao}</div>
-      <div class="prog-equipe"><strong>Escalados:</strong> ${(item.equipe || []).join(", ")}</div>
-    `;
-
-    const acoes = document.createElement("div");
-    acoes.className = "prog-acoes";
-
-    const btnBaixa = document.createElement("button");
-    btnBaixa.type = "button";
-    btnBaixa.className = "btn-sm btn-success";
-    btnBaixa.textContent = "Dar Baixa nesta Atividade";
-    btnBaixa.onclick = () => iniciarBaixaProgramada(item.id);
-
-    acoes.appendChild(btnBaixa);
-    card.appendChild(acoes);
-    lista.appendChild(card);
+    linha.appendChild(info);
+    linha.appendChild(btnDel);
+    box.appendChild(linha);
   });
 }
 
@@ -2221,261 +1517,460 @@ function iniciarBaixaProgramada(id) {
 
   atividadeEmBaixaId = item.id;
   document.getElementById("local").value = item.local || "";
-  document.getElementById("dataAtividade").value = item.data || "";
+  document.getElementById("dataAtividade").value = normalizarDataISO(item.data) || "";
   document.getElementById("desc").value = item.descricao || "";
   document.getElementById("status").value = "Concluída";
 
-  selecionados = [...(item.equipe || [])];
+  participantesSelecionados.clear();
+  if (Array.isArray(item.equipe)) {
+    item.equipe.forEach(nome => {
+      if (nome) {
+        if (!equipeEletrica.includes(nome)) equipeEletrica.push(nome);
+        participantesSelecionados.add(nome);
+      }
+    });
+  }
   renderizarListaNomes();
-  atualizarExibicaoSelecionados();
 
-  const banner = document.getElementById("bannerBaixaAtiva");
-  const texto = document.getElementById("textoBaixaAtiva");
-  if (banner && texto) {
-    texto.textContent = `Dando baixa na atividade programada: ${item.local} (${formatarDataBR(item.data)})`;
-    banner.style.display = "flex";
-  }
+  const statusMsg = document.getElementById("statusMsg");
+  statusMsg.style.color = "var(--primary)";
+  statusMsg.textContent = `Atividade "${item.local}" carregada para baixa. Informe o responsável e gere o resumo.`;
 
-  document.getElementById("quemEnvia").focus();
-  document.getElementById("quemEnvia").scrollIntoView({ behavior: "smooth", block: "center" });
+  document.getElementById("responsavel").focus();
+  window.scrollTo({ top: document.getElementById("formRdo").offsetTop - 70, behavior: "smooth" });
 }
 
-function cancelarBaixaProgramada() {
-  atividadeEmBaixaId = null;
-  const banner = document.getElementById("bannerBaixaAtiva");
-  if (banner) banner.style.display = "none";
-}
+function renderizarAtividadesProgramadas() {
+  const listaEl = document.getElementById("listaAtividadesProgramadas");
+  const contadorEl = document.getElementById("contadorProgramadas");
+  if (!listaEl || !contadorEl) return;
 
-function concluirBaixaProgramadaAtual(responsavel) {
-  if (!atividadeEmBaixaId) return;
-  const idx = atividadesProgramadas.findIndex(a => a.id === atividadeEmBaixaId);
-  if (idx !== -1) {
-    atividadesProgramadas[idx].status = "Baixada";
-    atividadesProgramadas[idx].baixaPor = responsavel;
-    atividadesProgramadas[idx].baixaEm = new Date().toLocaleString("pt-BR");
-    sincronizarProgramadasNaNuvem();
-    renderizarAtividadesProgramadas();
-    renderizarListaProgramadasAdmin();
-  }
-  cancelarBaixaProgramada();
-}
+  const pendentes = atividadesProgramadas.filter(a => a.status !== "Baixada");
+  contadorEl.textContent = `${pendentes.length} ${pendentes.length === 1 ? "pendente" : "pendentes"}`;
 
-function montarMensagem() {
-  const erroEl = document.getElementById("erroValidacao");
-  erroEl.style.display = "none";
-
-  const quem = document.getElementById("quemEnvia").value.trim();
-  const local = document.getElementById("local").value.trim();
-  const dataRaw = document.getElementById("dataAtividade").value.trim();
-  const desc = document.getElementById("desc").value.trim();
-  const status = document.getElementById("status").value;
-  const materiais = document.getElementById("materiais").value.trim();
-  const obs = document.getElementById("obs").value.trim();
-
-  if (!quem) {
-    erroEl.textContent = "Preencha o campo Responsável pelo Envio (Seu Nome).";
-    erroEl.style.display = "block";
-    return;
-  }
-  if (!local) {
-    erroEl.textContent = "Preencha o campo Local / Subestação / Painel.";
-    erroEl.style.display = "block";
-    return;
-  }
-  if (!dataRaw) {
-    erroEl.textContent = "Selecione a Data da Atividade.";
-    erroEl.style.display = "block";
-    return;
-  }
-  if (!desc) {
-    erroEl.textContent = "Descreva detalhadamente a atividade realizada.";
-    erroEl.style.display = "block";
-    return;
-  }
-  if (selecionados.length === 0) {
-    erroEl.textContent = "Selecione ao menos um participante da equipe de Elétrica.";
-    erroEl.style.display = "block";
+  if (atividadesProgramadas.length === 0) {
+    listaEl.innerHTML = '<div class="hint">Nenhuma atividade programada no momento.</div>';
     return;
   }
 
-  const dataFormatada = formatarDataBR(dataRaw);
+  listaEl.innerHTML = "";
+  atividadesProgramadas.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "prog-item";
 
-  const linhas = [
-    `REGISTRO DE ATIVIDADE - ${AREA_FIXA.toUpperCase()}`,
-    `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-    `Data/Hora: ${new Date().toLocaleString("pt-BR")}`
-  ];
+    const baixada = item.status === "Baixada";
+    const dataBR = formatarDataBR(item.data);
+    const equipeStr = Array.isArray(item.equipe) && item.equipe.length ? item.equipe.join(", ") : "Equipe não definida";
 
-  if (atividadeEmBaixaId) {
-    linhas.push(`Origem: Baixa de Atividade Programada`);
-  }
+    div.innerHTML = `
+      <div class="prog-topo">
+        <span class="prog-local">${escapeHtml(item.local)}</span>
+        <span class="prog-badge ${baixada ? "baixada" : ""}">${baixada ? "Baixada" : "Pendente"}</span>
+      </div>
+      <div class="prog-desc">${escapeHtml(item.descricao)}</div>
+      <div class="prog-meta">
+        Data: <strong>${escapeHtml(dataBR)}</strong> • Equipe: <strong>${escapeHtml(equipeStr)}</strong>
+        ${baixada ? `<br>Baixa por ${escapeHtml(item.baixaPor || "Equipe")} às ${escapeHtml(item.baixaEm || "")}` : ""}
+      </div>
+    `;
 
-  if (quem) linhas.push(`Responsável: ${quem}`);
-  if (local) linhas.push(`Local: ${local}`);
-  if (dataFormatada) linhas.push(`Data Atividade: ${dataFormatada}`);
-  if (desc) linhas.push(`Descrição:\n${desc}`);
-  if (selecionados.length) linhas.push(`Participantes:\n${selecionados.join(", ")}`);
-  if (status) linhas.push(`Status: ${status}`);
-  if (materiais) linhas.push(`Materiais Pendentes: ${materiais}`);
-  if (obs) linhas.push(`Observações: ${obs}`);
-  if (fotosBase64.length > 0) linhas.push(`Fotos anexadas: ${fotosBase64.length}`);
+    if (!baixada) {
+      const acoes = document.createElement("div");
+      acoes.className = "prog-acoes";
 
-  mensagemFinal = linhas.join("\n");
+      const btnBaixa = document.createElement("button");
+      btnBaixa.type = "button";
+      btnBaixa.className = "btn-mini btn-baixa-mini";
+      btnBaixa.textContent = "Dar Baixa nesta Atividade";
+      btnBaixa.onclick = () => iniciarBaixaProgramada(item.id);
 
-  if (atividadeEmBaixaId) {
-    concluirBaixaProgramadaAtual(quem);
-  }
+      acoes.appendChild(btnBaixa);
+      div.appendChild(acoes);
+    }
 
-  document.getElementById("textoMensagem").textContent = mensagemFinal;
-  document.getElementById("previa").style.display = "block";
-  document.getElementById("lembreteWpp").style.display = "block";
-  document.getElementById("acoesFinais").style.display = "grid";
-  document.getElementById("btnBaixarFotos").style.display = fotosBase64.length > 0 ? "inline-block" : "none";
-  document.getElementById("sucessoMsg").style.display = "block";
-  document.getElementById("avisoCopiado").style.display = "none";
-  atualizarNotificacaoNumeroWpp(quem);
-  document.getElementById("previa").scrollIntoView({ behavior: "smooth" });
-}
-
-function copiarMensagem() {
-  if (!mensagemFinal) return;
-  copiarTextoSeguro(mensagemFinal);
-  document.getElementById("avisoCopiado").style.display = "block";
-  setTimeout(() => {
-    document.getElementById("avisoCopiado").style.display = "none";
-  }, 3500);
-}
-
-function baixarFotos() {
-  fotosBase64.forEach((dataUrl, idx) => {
-    const a = document.createElement("a");
-    a.href = dataUrl;
-    a.download = `RDO_Eletrica_${idx + 1}.jpg`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    listaEl.appendChild(div);
   });
 }
 
-function abrirPaginaGrupoWhatsapp(linkGrupo, mensagemInstrucao) {
-  exibirLinkGrupoNaTela(linkGrupo, mensagemInstrucao);
-  const nomeResponsavel = document.getElementById("quemEnvia")?.value || "";
-  atualizarNotificacaoNumeroWpp(nomeResponsavel);
-
-  let abriuJanela = false;
-  try {
-    const novaJanela = window.open(linkGrupo, "_blank", "noopener,noreferrer");
-    if (novaJanela) {
-      abriuJanela = true;
-    }
-  } catch (e) {
-    abriuJanela = false;
-  }
-
-  const numeroAviso = obterNumeroAvisoWpp();
-  if (numeroAviso) {
-    const textoAviso = montarTextoConfirmacaoRdo(nomeResponsavel);
-    const urlAviso = `https://wa.me/${numeroAviso}?text=${encodeURIComponent(textoAviso)}`;
-    try {
-      window.open(urlAviso, "_blank", "noopener,noreferrer");
-    } catch (e) {
-      // Caso bloqueado, o botão direto na tela continua disponível
-    }
-  }
-
-  if (!abriuJanela) {
-    mostrarAvisoFallbackWpp(
-      "A mensagem foi copiada. Seu navegador bloqueou a abertura automática da janela — toque em 'Abrir Grupo no WhatsApp' abaixo e cole (Colar / Ctrl+V)."
-    );
-  } else {
-    mostrarAvisoFallbackWpp(
-      `Mensagem copiada! Abrindo o grupo da Elétrica (${linkGrupo}) — basta colar (Colar / Ctrl+V) e enviar.`
-    );
-  }
+function escapeHtml(texto) {
+  return String(texto || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
-// Envia fotos + mensagem pelo compartilhamento nativo do celular (WhatsApp) e/ou abre o grupo configurado
-async function abrirWpp() {
-  if (!mensagemFinal) {
-    montarMensagem();
-    if (!mensagemFinal) return;
+function processarFotos(event) {
+  const files = Array.from(event.target.files || []);
+  if (files.length === 0) return;
+
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      fotosAnexadas.push({
+        nome: file.name,
+        dataUrl: e.target.result
+      });
+      renderizarPreviewFotos();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  event.target.value = "";
+}
+
+function renderizarPreviewFotos() {
+  const box = document.getElementById("previewFotos");
+  box.innerHTML = "";
+  fotosAnexadas.forEach((foto, idx) => {
+    const wrap = document.createElement("div");
+    wrap.className = "foto-thumb";
+
+    const img = document.createElement("img");
+    img.src = foto.dataUrl;
+    img.alt = foto.nome || `Foto ${idx + 1}`;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "foto-remover";
+    btn.textContent = "×";
+    btn.title = "Remover foto";
+    btn.onclick = () => {
+      fotosAnexadas.splice(idx, 1);
+      renderizarPreviewFotos();
+    };
+
+    wrap.appendChild(img);
+    wrap.appendChild(btn);
+    box.appendChild(wrap);
+  });
+}
+
+function gerarResumo() {
+  const local = (document.getElementById("local").value || "").trim();
+  const dataVal = document.getElementById("dataAtividade").value;
+  const responsavel = (document.getElementById("responsavel").value || "").trim();
+  const participantes = Array.from(participantesSelecionados);
+  const desc = (document.getElementById("desc").value || "").trim();
+  const status = document.getElementById("status").value;
+  const obs = (document.getElementById("obs").value || "").trim();
+  const statusMsg = document.getElementById("statusMsg");
+  const resBox = document.getElementById("resultado");
+
+  if (!local || !dataVal || !responsavel || participantes.length === 0 || !desc) {
+    statusMsg.style.color = "var(--danger)";
+    statusMsg.textContent = "Preencha todos os campos obrigatórios (*) e selecione pelo menos 1 participante.";
+    return;
   }
 
-  document.getElementById("avisoFallbackWpp").style.display = "none";
-  document.getElementById("linkGrupoBox").style.display = "none";
-  copiarTextoSeguro(mensagemFinal);
+  const dataBR = formatarDataBR(dataVal);
+  const linhas = [
+    `*RDO - ELÉTRICA*`,
+    `*Local:* ${local}`,
+    `*Data:* ${dataBR}`,
+    `*Responsável:* ${responsavel}`,
+    `*Equipe:* ${participantes.join(", ")}`,
+    `*Status:* ${status}`,
+    `*Atividade:*\n${desc}`
+  ];
 
-  const linkGrupo = obterLinkGrupoEletrica();
-  const quem = document.getElementById("quemEnvia")?.value || "";
-  atualizarNotificacaoNumeroWpp(quem);
+  if (obs) {
+    linhas.push(`*Observações:*\n${obs}`);
+  }
 
-  if (fotosBase64.length > 0 && typeof navigator.share === "function") {
+  if (fotosAnexadas.length > 0) {
+    linhas.push(`*Fotos anexadas:* ${fotosAnexadas.length}`);
+  }
+
+  ultimoTextoGerado = linhas.join("\n");
+  resBox.textContent = ultimoTextoGerado;
+  resBox.style.display = "block";
+
+  if (atividadeEmBaixaId) {
+    const agora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    atividadesProgramadas = atividadesProgramadas.map(item => {
+      if (item.id === atividadeEmBaixaId) {
+        return {
+          ...item,
+          status: "Baixada",
+          baixaPor: responsavel,
+          baixaEm: agora
+        };
+      }
+      return item;
+    });
+    atividadeEmBaixaId = null;
+    salvarDadosLocais();
+    renderizarAtividadesProgramadas();
+    renderizarListaProgramadasAdmin();
+    enviarPostNuvem({
+      acao: "salvarAtividadesProgramadas",
+      atividadesProgramadas
+    });
+  }
+
+  prepararAvisoEnvio(responsavel);
+
+  statusMsg.style.color = "var(--success)";
+  statusMsg.textContent = "Resumo do RDO gerado com sucesso!";
+}
+
+function prepararAvisoEnvio(responsavel) {
+  const boxAviso = document.getElementById("avisoEnvioBox");
+  const numeroLimpo = (configGrupo.numeroAvisoWpp || "").replace(/\D/g, "");
+  if (!numeroLimpo) {
+    boxAviso.style.display = "none";
+    boxAviso.innerHTML = "";
+    return;
+  }
+
+  const msgAviso = `RDO de ${responsavel} foi enviado`;
+  const urlAviso = `https://wa.me/${numeroLimpo}?text=${encodeURIComponent(msgAviso)}`;
+  boxAviso.style.display = "block";
+  boxAviso.innerHTML = `Aviso de confirmação pronto para envio: <a href="${urlAviso}" target="_blank" rel="noopener noreferrer">Enviar aviso para ${escapeHtml(numeroLimpo)}</a>`;
+}
+
+async function dataUrlToFile(dataUrl, fileName) {
+  const res = await fetch(dataUrl);
+  const blob = await res.blob();
+  return new File([blob], fileName || "foto.jpg", { type: blob.type || "image/jpeg" });
+}
+
+async function enviarWhatsApp() {
+  const statusMsg = document.getElementById("statusMsg");
+  if (!ultimoTextoGerado) {
+    gerarResumo();
+    if (!ultimoTextoGerado) return;
+  }
+
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(ultimoTextoGerado);
+    }
+  } catch (e) {}
+
+  if (fotosAnexadas.length > 0 && navigator.canShare) {
     try {
       const arquivos = await Promise.all(
-        fotosBase64.map(async (dataUrl, idx) => {
-          const resp = await fetch(dataUrl);
-          const blob = await resp.blob();
-          return new File([blob], `RDO_Eletrica_${idx + 1}.jpg`, { type: "image/jpeg" });
-        })
+        fotosAnexadas.map((f, idx) => dataUrlToFile(f.dataUrl, f.nome || `foto_${idx + 1}.jpg`))
       );
-
-      if (typeof navigator.canShare === "function" && navigator.canShare({ files: arquivos })) {
+      if (navigator.canShare({ files: arquivos }) && navigator.share) {
         await navigator.share({
-          files: arquivos,
-          title: "Registro de Atividades - RDO",
-          text: mensagemFinal
+          text: ultimoTextoGerado,
+          files: arquivos
         });
-        abrirPaginaGrupoWhatsapp(
-          linkGrupo,
-          "Fotos e texto compartilhados! Se quiser abrir ou confirmar o grupo da Elétrica diretamente, use o botão abaixo:"
-        );
+        statusMsg.style.color = "var(--success)";
+        statusMsg.textContent = "RDO e fotos enviados via compartilhamento!";
         return;
       }
     } catch (err) {
-      if (err && err.name === "AbortError") {
-        abrirPaginaGrupoWhatsapp(
-          linkGrupo,
-          "Compartilhamento cancelado. O texto continua copiado — toque abaixo para abrir o grupo da Elétrica e colar (Colar / Ctrl+V):"
-        );
-        return;
-      }
+      if (err && err.name === "AbortError") return;
     }
   }
 
-  if (typeof navigator.share === "function") {
+  if (navigator.share) {
     try {
-      await navigator.share({
-        title: "Registro de Atividades - RDO",
-        text: mensagemFinal
-      });
-      abrirPaginaGrupoWhatsapp(
-        linkGrupo,
-        "Texto copiado! Caso queira abrir direto o grupo da Elétrica e colar (Colar / Ctrl+V), use o botão abaixo:"
-      );
+      await navigator.share({ text: ultimoTextoGerado });
+      statusMsg.style.color = "var(--success)";
+      statusMsg.textContent = "RDO compartilhado com sucesso!";
       return;
     } catch (err) {
-      if (err && err.name === "AbortError") {
-        abrirPaginaGrupoWhatsapp(
-          linkGrupo,
-          "Compartilhamento cancelado. A mensagem continua copiada — toque abaixo para abrir o grupo da Elétrica e colar (Colar / Ctrl+V):"
-        );
-        return;
-      }
+      if (err && err.name === "AbortError") return;
     }
   }
 
-  abrirPaginaGrupoWhatsapp(
-    linkGrupo,
-    "A mensagem foi copiada para a área de transferência. Abra o grupo da Elétrica abaixo e cole (Colar / Ctrl+V) para enviar:"
-  );
+  if (configGrupo.linkGrupoEletrica) {
+    window.open(configGrupo.linkGrupoEletrica, "_blank", "noopener,noreferrer");
+    statusMsg.style.color = "var(--success)";
+    statusMsg.textContent = "Resumo copiado! Grupo da Elétrica aberto no WhatsApp.";
+  } else {
+    const url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(ultimoTextoGerado);
+    window.open(url, "_blank", "noopener,noreferrer");
+    statusMsg.style.color = "var(--success)";
+    statusMsg.textContent = "WhatsApp aberto com o resumo do RDO!";
+  }
 }
 
-function novoRegistro() {
-  location.reload();
+function limparFormulario() {
+  document.getElementById("formRdo").reset();
+  participantesSelecionados.clear();
+  fotosAnexadas = [];
+  atividadeEmBaixaId = null;
+  ultimoTextoGerado = "";
+  document.getElementById("dataAtividade").value = normalizarDataISO(new Date());
+  renderizarListaNomes();
+  renderizarPreviewFotos();
+  document.getElementById("resultado").style.display = "none";
+  document.getElementById("resultado").textContent = "";
+  document.getElementById("avisoEnvioBox").style.display = "none";
+  document.getElementById("statusMsg").textContent = "";
 }
 
-document.addEventListener("DOMContentLoaded", iniciar);
+function abrirModalAcesso(modo) {
+  modoModalAtual = modo || "admin";
+  document.getElementById("tituloModal").textContent =
+    modoModalAtual === "programador" ? "Área do Programador" : "Painel Administrativo";
+  document.getElementById("areaLoginAdmin").style.display = "block";
+  document.getElementById("painelAdmin").style.display = "none";
+  document.getElementById("senhaAdmin").value = "";
+  document.getElementById("erroSenha").style.display = "none";
+  document.getElementById("modalAdmin").classList.add("aberto");
+  document.getElementById("modalAdmin").setAttribute("aria-hidden", "false");
+  setTimeout(() => document.getElementById("senhaAdmin").focus(), 60);
+}
+
+function fecharModalAdmin() {
+  document.getElementById("modalAdmin").classList.remove("aberto");
+  document.getElementById("modalAdmin").setAttribute("aria-hidden", "true");
+}
+
+function validarSenhaAdmin() {
+  const digitada = (document.getElementById("senhaAdmin").value || "").trim();
+  const erroEl = document.getElementById("erroSenha");
+  if (digitada !== SENHA_ADMIN) {
+    erroEl.style.display = "block";
+    return;
+  }
+
+  erroEl.style.display = "none";
+  document.getElementById("areaLoginAdmin").style.display = "none";
+  document.getElementById("painelAdmin").style.display = "block";
+
+  if (!document.getElementById("progData").value) {
+    document.getElementById("progData").value = normalizarDataISO(new Date());
+  }
+  document.getElementById("inputLinkGrupoEletrica").value = configGrupo.linkGrupoEletrica || "";
+  document.getElementById("inputNumeroAvisoWpp").value = configGrupo.numeroAvisoWpp || "";
+
+  trocarAbaAdmin(modoModalAtual === "programador" ? "programador" : "equipe");
+}
+
+function trocarAbaAdmin(aba) {
+  const isProg = aba === "programador";
+  const isEquipe = aba === "equipe";
+  const isGrupo = aba === "grupo";
+
+  document.getElementById("abaProgramador").classList.toggle("ativa", isProg);
+  document.getElementById("abaEquipe").classList.toggle("ativa", isEquipe);
+  document.getElementById("abaGrupo").classList.toggle("ativa", isGrupo);
+
+  document.getElementById("conteudoAbaProgramador").style.display = isProg ? "block" : "none";
+  document.getElementById("conteudoAbaEquipe").style.display = isEquipe ? "block" : "none";
+  document.getElementById("conteudoAbaGrupo").style.display = isGrupo ? "block" : "none";
+
+  if (isProg) {
+    renderizarEquipeProgramador();
+    renderizarListaProgramadasAdmin();
+    exibirCaixaMensagemProgramacao(montarMensagemProgramacaoConsolidada(atividadesProgramadas));
+  } else if (isEquipe) {
+    renderizarListaGerenciarEquipe();
+  }
+}
+
+function renderizarListaGerenciarEquipe() {
+  const box = document.getElementById("listaGerenciarEquipe");
+  box.innerHTML = "";
+  if (equipeEletrica.length === 0) {
+    box.innerHTML = '<div class="hint" style="padding:10px;">Nenhum colaborador cadastrado.</div>';
+    return;
+  }
+
+  equipeEletrica.forEach((nome, idx) => {
+    const linha = document.createElement("div");
+    linha.className = "linha-gerenciar";
+
+    const span = document.createElement("span");
+    span.textContent = nome;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-mini btn-danger-mini";
+    btn.textContent = "Excluir";
+    btn.onclick = () => removerColaboradorEquipe(idx);
+
+    linha.appendChild(span);
+    linha.appendChild(btn);
+    box.appendChild(linha);
+  });
+}
+
+async function adicionarColaboradorEquipe() {
+  const input = document.getElementById("novoNomeEquipe");
+  const statusEl = document.getElementById("statusEquipeMsg");
+  const nome = (input.value || "").trim();
+  if (!nome) return;
+
+  if (!equipeEletrica.some(n => n.toLowerCase() === nome.toLowerCase())) {
+    equipeEletrica.push(nome);
+    salvarDadosLocais();
+    renderizarListaNomes();
+    renderizarEquipeProgramador();
+    renderizarListaGerenciarEquipe();
+    await enviarPostNuvem({
+      acao: "salvarEquipeEletrica",
+      equipeEletrica,
+      links: { eletrica: configGrupo.linkGrupoEletrica },
+      numeroAvisoWpp: configGrupo.numeroAvisoWpp
+    });
+  }
+
+  input.value = "";
+  statusEl.style.color = "var(--success)";
+  statusEl.textContent = `"${nome}" adicionado à equipe.`;
+}
+
+async function removerColaboradorEquipe(idx) {
+  const removida = equipeEletrica[idx];
+  equipeEletrica.splice(idx, 1);
+  if (removida) {
+    participantesSelecionados.delete(removida);
+    programadorEquipeSelecionada.delete(removida);
+  }
+  salvarDadosLocais();
+  renderizarListaNomes();
+  renderizarEquipeProgramador();
+  renderizarListaGerenciarEquipe();
+  await enviarPostNuvem({
+    acao: "salvarEquipeEletrica",
+    equipeEletrica,
+    links: { eletrica: configGrupo.linkGrupoEletrica },
+    numeroAvisoWpp: configGrupo.numeroAvisoWpp
+  });
+}
+
+async function salvarConfiguracoesGrupo() {
+  const link = (document.getElementById("inputLinkGrupoEletrica").value || "").trim();
+  const numero = (document.getElementById("inputNumeroAvisoWpp").value || "").replace(/\D/g, "");
+  const statusEl = document.getElementById("statusGrupoMsg");
+
+  configGrupo.linkGrupoEletrica = link;
+  configGrupo.numeroAvisoWpp = numero;
+  salvarDadosLocais();
+  atualizarLinkGrupoVisual();
+
+  await enviarPostNuvem({
+    acao: "salvarEquipeEletrica",
+    equipeEletrica,
+    links: { eletrica: configGrupo.linkGrupoEletrica },
+    numeroAvisoWpp: configGrupo.numeroAvisoWpp
+  });
+
+  statusEl.style.color = "var(--success)";
+  statusEl.textContent = "Configurações de WhatsApp salvas!";
+}
+
+function iniciar() {
+  iniciarVinhetaAbertura();
+  carregarDadosLocais();
+  document.getElementById("dataAtividade").value = normalizarDataISO(new Date());
+  document.getElementById("progData").value = normalizarDataISO(new Date());
+  atualizarLinkGrupoVisual();
+  renderizarListaNomes();
+  renderizarAtividadesProgramadas();
+  sincronizarDaNuvem();
+}
+
+iniciar();
 </script>
-
 </body>
 </html>
