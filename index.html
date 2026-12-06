@@ -1475,13 +1475,21 @@ function excluirAtividadeProgramada(id) {
   });
 }
 
+// Remove automaticamente todas as atividades já marcadas como baixadas
+function limparAtividadesBaixadas() {
+  const antes = atividadesProgramadas.length;
+  atividadesProgramadas = atividadesProgramadas.filter(a => a.status !== "Baixada");
+  return atividadesProgramadas.length !== antes;
+}
+
 function renderizarListaProgramadasAdmin() {
+  limparAtividadesBaixadas();
   const box = document.getElementById("listaProgramadasAdmin");
   if (!box) return;
   box.innerHTML = "";
 
   if (atividadesProgramadas.length === 0) {
-    box.innerHTML = '<div class="hint" style="padding:10px;">Nenhuma atividade programada lançada.</div>';
+    box.innerHTML = '<div class="hint" style="padding:10px;">Nenhuma atividade programada pendente.</div>';
     return;
   }
 
@@ -1493,11 +1501,8 @@ function renderizarListaProgramadasAdmin() {
     info.style.flex = "1";
     const dataBR = formatarDataBR(item.data);
     const equipeStr = Array.isArray(item.equipe) && item.equipe.length ? item.equipe.join(", ") : "Sem equipe";
-    const baixaTxt = item.status === "Baixada"
-      ? ` • Baixada por ${item.baixaPor || "Equipe"} (${item.baixaEm || ""})`
-      : " • Pendente";
 
-    info.innerHTML = `<strong>${escapeHtml(item.local)}</strong> (${escapeHtml(dataBR)})<br><span class="hint" style="margin:0;">${escapeHtml(item.descricao)} — ${escapeHtml(equipeStr)}${escapeHtml(baixaTxt)}</span>`;
+    info.innerHTML = `<strong>${escapeHtml(item.local)}</strong> (${escapeHtml(dataBR)})<br><span class="hint" style="margin:0;">${escapeHtml(item.descricao)} — ${escapeHtml(equipeStr)} • Pendente</span>`;
 
     const btnDel = document.createElement("button");
     btnDel.type = "button";
@@ -1541,6 +1546,7 @@ function iniciarBaixaProgramada(id) {
 }
 
 function renderizarAtividadesProgramadas() {
+  limparAtividadesBaixadas();
   const listaEl = document.getElementById("listaAtividadesProgramadas");
   const contadorEl = document.getElementById("contadorProgramadas");
   if (!listaEl || !contadorEl) return;
@@ -1548,46 +1554,41 @@ function renderizarAtividadesProgramadas() {
   const pendentes = atividadesProgramadas.filter(a => a.status !== "Baixada");
   contadorEl.textContent = `${pendentes.length} ${pendentes.length === 1 ? "pendente" : "pendentes"}`;
 
-  if (atividadesProgramadas.length === 0) {
-    listaEl.innerHTML = '<div class="hint">Nenhuma atividade programada no momento.</div>';
+  if (pendentes.length === 0) {
+    listaEl.innerHTML = '<div class="hint">Nenhuma atividade programada pendente no momento.</div>';
     return;
   }
 
   listaEl.innerHTML = "";
-  atividadesProgramadas.forEach(item => {
+  pendentes.forEach(item => {
     const div = document.createElement("div");
     div.className = "prog-item";
 
-    const baixada = item.status === "Baixada";
     const dataBR = formatarDataBR(item.data);
     const equipeStr = Array.isArray(item.equipe) && item.equipe.length ? item.equipe.join(", ") : "Equipe não definida";
 
     div.innerHTML = `
       <div class="prog-topo">
         <span class="prog-local">${escapeHtml(item.local)}</span>
-        <span class="prog-badge ${baixada ? "baixada" : ""}">${baixada ? "Baixada" : "Pendente"}</span>
+        <span class="prog-badge">Pendente</span>
       </div>
       <div class="prog-desc">${escapeHtml(item.descricao)}</div>
       <div class="prog-meta">
         Data: <strong>${escapeHtml(dataBR)}</strong> • Equipe: <strong>${escapeHtml(equipeStr)}</strong>
-        ${baixada ? `<br>Baixa por ${escapeHtml(item.baixaPor || "Equipe")} às ${escapeHtml(item.baixaEm || "")}` : ""}
       </div>
     `;
 
-    if (!baixada) {
-      const acoes = document.createElement("div");
-      acoes.className = "prog-acoes";
+    const acoes = document.createElement("div");
+    acoes.className = "prog-acoes";
 
-      const btnBaixa = document.createElement("button");
-      btnBaixa.type = "button";
-      btnBaixa.className = "btn-mini btn-baixa-mini";
-      btnBaixa.textContent = "Dar Baixa nesta Atividade";
-      btnBaixa.onclick = () => iniciarBaixaProgramada(item.id);
+    const btnBaixa = document.createElement("button");
+    btnBaixa.type = "button";
+    btnBaixa.className = "btn-mini btn-baixa-mini";
+    btnBaixa.textContent = "Dar Baixa nesta Atividade";
+    btnBaixa.onclick = () => iniciarBaixaProgramada(item.id);
 
-      acoes.appendChild(btnBaixa);
-      div.appendChild(acoes);
-    }
-
+    acoes.appendChild(btnBaixa);
+    div.appendChild(acoes);
     listaEl.appendChild(div);
   });
 }
@@ -1687,22 +1688,13 @@ function gerarResumo() {
   resBox.style.display = "block";
 
   if (atividadeEmBaixaId) {
-    const agora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-    atividadesProgramadas = atividadesProgramadas.map(item => {
-      if (item.id === atividadeEmBaixaId) {
-        return {
-          ...item,
-          status: "Baixada",
-          baixaPor: responsavel,
-          baixaEm: agora
-        };
-      }
-      return item;
-    });
+    const idBaixado = atividadeEmBaixaId;
+    atividadesProgramadas = atividadesProgramadas.filter(item => item.id !== idBaixado);
     atividadeEmBaixaId = null;
     salvarDadosLocais();
     renderizarAtividadesProgramadas();
     renderizarListaProgramadasAdmin();
+    exibirCaixaMensagemProgramacao(montarMensagemProgramacaoConsolidada(atividadesProgramadas));
     enviarPostNuvem({
       acao: "salvarAtividadesProgramadas",
       atividadesProgramadas
